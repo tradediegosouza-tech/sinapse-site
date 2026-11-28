@@ -32,7 +32,7 @@ h1{font-size:clamp(28px,6vw,40px);line-height:1.1}
 form{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:18px}
 label,.lbl{display:block;font:600 15px var(--display);margin-bottom:6px}
 .hint{display:block;font:400 13px var(--sans);color:var(--muted);margin-top:2px}
-input[type=text],input[type=tel],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:16px var(--sans)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:16px var(--sans)}
 input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{margin:0;font:500 15px var(--sans);cursor:pointer}
@@ -59,10 +59,10 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
 
  <span class="eb">Pagamento feito? Agora é com a gente</span>
  <h1>Escolha os temas dos seus 5 Reels</h1>
- <p class="sub">Leva 1 minuto. Com essas respostas, a Sinapse cria os 5 vídeos prontos, com o seu nome e registro, e entrega em até 48 h no seu e-mail e no Direct do Instagram.</p>
+ <p class="sub">Leva uns 2 minutos. Com essas respostas, a Sinapse cria os 5 vídeos prontos, com o seu nome e registro, e entrega em até 48 h no seu e-mail e no Direct do Instagram.</p>
 
  <ol class="passos">
-  <li><span><b>Preencha abaixo</b>: seus dados, 5 temas e o tom.</span></li>
+  <li><span><b>Preencha abaixo</b>: seus dados, quem você atende, 5 temas e o tom.</span></li>
   <li><span><b>Toque em enviar</b>: seus temas chegam direto para a gente.</span></li>
   <li><span><b>Receba em até 48 h</b>: 5 Reels prontos para postar, com 1 ajuste por vídeo se precisar.</span></li>
  </ol>
@@ -83,11 +83,27 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
    <span class="hint">Use o mesmo e-mail do pagamento, se puder.</span>
   </div>
   <div>
+   <label for="wa">Seu WhatsApp</label>
+   <input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678" required>
+   <span class="hint">Só para tirar dúvida rápida sobre os seus vídeos.</span>
+  </div>
+  <div>
+   <label for="insta">Seu Instagram</label>
+   <input type="text" id="insta" placeholder="@seuperfil" required>
+   <span class="hint">É de lá que pegamos sua foto, suas cores e o seu jeito de falar. Se não tiver, escreva "não tenho".</span>
+  </div>
+  <div>
+   <label for="pub">Quem você mais atende?</label>
+   <input type="text" id="pub" placeholder="Ex.: mulheres de 40 a 60 anos, mães, casais, adolescentes" required>
+   <span class="hint">Assim as cenas do vídeo mostram pessoas parecidas com o seu público.</span>
+  </div>
+  <div>
    <span class="lbl" id="t-lbl">Marque 5 temas</span>
    <div class="chips" role="group" aria-labelledby="t-lbl" id="temas"></div>
    <div class="cont">Escolhidos: <b id="n">0</b> de 5</div>
-   <label for="outro" style="margin-top:12px">Outro tema? (opcional)</label>
-   <input type="text" id="outro" placeholder="Ex.: Maternidade e culpa">
+   <label for="outro" style="margin-top:12px">Seus próprios temas (um por linha, opcional)</label>
+   <textarea id="outro" rows="3" placeholder="Ex.:&#10;Ninho vazio&#10;Menopausa e emoções"></textarea>
+   <span class="hint">Pode misturar: marque alguns acima e escreva os outros aqui. No total, 5.</span>
   </div>
   <div>
    <span class="lbl" id="tom-lbl">Tom dos vídeos</span>
@@ -98,8 +114,14 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
    </div>
   </div>
   <div>
-   <label for="insta">Seu Instagram (opcional)</label>
-   <input type="text" id="insta" placeholder="@seuperfil">
+   <label for="cores">Cores da sua marca (opcional)</label>
+   <input type="text" id="cores" placeholder="Ex.: verde-sálvia e bege">
+   <span class="hint">Se deixar em branco, usamos as cores do seu Instagram.</span>
+  </div>
+  <div>
+   <label for="foto">Sua foto e sua logo (opcional)</label>
+   <input type="text" id="foto" placeholder="Cole um link (Drive, site) ou deixe em branco">
+   <span class="hint">A foto aparece no final do vídeo. Se preferir, depois de enviar é só mandar pelo WhatsApp no botão que vai aparecer.</span>
   </div>
   <div>
    <label for="obs">Algo que não pode faltar ou que quer evitar? (opcional)</label>
@@ -111,7 +133,8 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
 
  <div class="ok" id="ok" role="status">
   <h2 style="font-size:22px">Pronto! ✅</h2>
-  <p>Recebemos os seus temas. Agora conferimos o pagamento e começamos os seus 5 Reels. Eles chegam em até 48 h no seu e-mail e no Direct do <a id="link-wa" href="https://ig.me/m/ai.sinapse" target="_blank" rel="noopener">@ai.sinapse</a>.</p>
+  <p>Recebemos os seus temas. Agora conferimos o pagamento e começamos os seus 5 Reels. Eles chegam em até 48 h no seu e-mail e no Direct do <a href="https://ig.me/m/ai.sinapse" target="_blank" rel="noopener">@ai.sinapse</a>.</p>
+  <p><a class="btn" id="link-wa" href="https://wa.me/5511971125781" target="_blank" rel="noopener" style="margin-top:14px;text-decoration:none">📸 Enviar minha foto e logo no WhatsApp</a></p>
  </div>
 
  <div class="dica">
@@ -132,37 +155,44 @@ TEMAS.forEach(function(t){
   l.innerHTML = '<input type="checkbox" value="'+t+'"><span>'+t+'</span>';
   box.appendChild(l);
 });
+function extras(){ return document.getElementById('outro').value.split(/\n|\|/).map(function(x){return x.trim();}).filter(Boolean); }
+try { var pt = new URLSearchParams(location.search).get('t'); if (pt) document.getElementById('outro').value = pt.split('|').map(function(x){return x.trim();}).filter(Boolean).slice(0,5).join('\n'); } catch(x){}
 function marcados(){ return Array.prototype.map.call(box.querySelectorAll('input:checked'), function(i){return i.value;}); }
 box.addEventListener('change', function(e){
-  var m = marcados(), extra = document.getElementById('outro').value.trim() ? 1 : 0;
+  var m = marcados(), extra = extras().length;
   if (m.length + extra > 5) { e.target.checked = false; m = marcados(); document.getElementById('erro').textContent = 'São 5 temas no pacote. Desmarque um para trocar.'; }
   else document.getElementById('erro').textContent = '';
   n.textContent = m.length + extra;
 });
-document.getElementById('outro').addEventListener('input', function(){ n.textContent = marcados().length + (this.value.trim() ? 1 : 0); });
+document.getElementById('outro').addEventListener('input', function(){ n.textContent = marcados().length + extras().length; });
+n.textContent = extras().length;
 
 document.getElementById('f').addEventListener('submit', function(e){
   e.preventDefault();
   var erro = document.getElementById('erro');
   var nome = document.getElementById('nome').value.trim(), prof = document.getElementById('prof').value.trim();
   var email = document.getElementById('email').value.trim();
-  var outro = document.getElementById('outro').value.trim();
-  var temas = marcados(); if (outro) temas.push(outro);
+  var temas = marcados().concat(extras());
+  var wa = document.getElementById('wa').value.trim(), insta = document.getElementById('insta').value.trim(), pub = document.getElementById('pub').value.trim();
   if (!nome) { erro.textContent = 'Falta o seu nome.'; document.getElementById('nome').focus(); return; }
   if (!prof) { erro.textContent = 'Falta a profissão e o registro.'; document.getElementById('prof').focus(); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { erro.textContent = 'Confira o seu e-mail.'; document.getElementById('email').focus(); return; }
+  if (wa.replace(/\D/g,'').length < 10) { erro.textContent = 'Confira o seu WhatsApp com DDD.'; document.getElementById('wa').focus(); return; }
+  if (!insta) { erro.textContent = 'Falta o seu Instagram (ou escreva "não tenho").'; document.getElementById('insta').focus(); return; }
+  if (!pub) { erro.textContent = 'Conte quem você mais atende.'; document.getElementById('pub').focus(); return; }
   if (temas.length !== 5) { erro.textContent = 'Escolha 5 temas (agora são ' + temas.length + ').'; return; }
   erro.textContent = '';
   var tom = document.querySelector('input[name=tom]:checked').value;
-  var insta = document.getElementById('insta').value.trim(), obs = document.getElementById('obs').value.trim();
+  var obs = document.getElementById('obs').value.trim(), cores = document.getElementById('cores').value.trim(), foto = document.getElementById('foto').value.trim();
   // 31/10 (pós-venda): os temas vão para o n8n (tabela Pacote - Temas dos clientes) e avisam o Diego. Antes abria o Direct vazio e os temas se perdiam.
   var b = document.getElementById('enviar'); b.disabled = true; b.textContent = 'Enviando…';
   fetch('https://n8n.produtodesaude.com.br/webhook/sinapse-pacote-temas', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({nome: nome, profissao: prof, email: email, instagram: insta, temas: temas, tom: tom, obs: obs})
+    body: JSON.stringify({nome: nome, profissao: prof, email: email, whatsapp: wa, instagram: insta, publico: pub, cores: cores, foto_logo: foto, temas: temas, tom: tom, obs: obs})
   }).then(function(r){ return r.json().catch(function(){ return {ok: r.ok}; }); }).then(function(j){
     if (!j || !j.ok) throw new Error((j && j.erro) || 'falhou');
     try { fbq('trackCustom', 'TemasEnviados', {content_name:'Pacote 5 Reels', value:47, currency:'BRL'}); } catch(x){}
+    document.getElementById('link-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Oi! Sou ' + nome + ', mandei meus temas dos 5 Reels. Segue minha foto e minha logo:');
     document.getElementById('f').style.display = 'none';
     document.getElementById('ok').style.display = 'block';
     document.getElementById('ok').scrollIntoView({behavior:'smooth', block:'center'});
