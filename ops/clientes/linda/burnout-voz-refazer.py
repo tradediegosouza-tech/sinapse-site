@@ -37,31 +37,26 @@ orig = json.load(open('orig_words.json')); novo = json.load(open('voz_words.json
 rw, owner = [], []
 for i, f in enumerate(frases):
     for w in f.split(): rw.append(w); owner.append(i)
-to = align(rw, orig); tn = align(rw, novo)
-idx = lambda i: [k for k, o in enumerate(owner) if o == i]
+to = align(rw, orig)
 n = len(frases)
+idx = lambda i: [k for k, o in enumerate(owner) if o == i]
 o_start = [to[idx(i)[0]][0] for i in range(n)]
-n_start = [tn[idx(i)[0]][0] for i in range(n)]; n_end = [tn[idx(i)[-1]][1] for i in range(n)]
-adur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'voz.wav'], capture_output=True, text=True).stdout)
-# cada frase recortada justa (0,08 s antes/depois) e posta com a 1ª palavra no instante da original;
-# se não couber até a próxima frase original, acelera só aquela frase (atempo)
-offs = [o_start[i] - n_start[i] for i in range(n)]
-parts = []; tempos = []
+# v2 (29/11 20h55): cada frase gerada SEPARADA e inteira (fr/NN.wav), posta no instante da frase original; nenhum corte dentro da fala
+from faster_whisper import WhisperModel
+wm = WhisperModel('small', device='cpu', compute_type='int8')
+fw = []; parts = []
 for i in range(n):
-    s = max(0.0, n_start[i] - 0.08); e = min(adur, n_end[i] + 0.12)
-    slot = (o_start[i + 1] - 0.10 if i < n - 1 else 41.0) - (o_start[i] - 0.08)
-    dur = e - s; tempo = max(1.0, dur / slot) if slot > 0 else 1.0
-    tempos.append(round(tempo, 3))
-    d = max(0.0, o_start[i] - 0.08)
-    chain = f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS" + (f",atempo={tempo:.4f}" if tempo > 1.0 else "") + f",adelay={int(d*1000)}|{int(d*1000)}[p{i}]"
-    parts.append(chain)
-print('aceleração por frase:', tempos)
-fc = ';'.join(parts) + ';' + ''.join(f'[p{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,apad=whole_dur=41.067[a]'
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'voz.wav', '-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '1', 'voz_final.wav'], check=True)
-# tempos finais das palavras -> trechos de legenda (até 4 palavras, quebra em pontuação)
-def tf(t, i):
-    s0 = max(0.0, n_start[i] - 0.08); return max(0.0, o_start[i] - 0.08) + (t - s0) / tempos[i]
-fw = [(tf(tn[k][0], owner[k]), tf(tn[k][1], owner[k]), rw[k]) for k in range(len(rw))]
+    d = max(0.0, o_start[i] - 0.05)
+    parts.append(f"[{i}:a]adelay={int(d*1000)}|{int(d*1000)}[p{i}]")
+    segs, _ = wm.transcribe(f'fr/{i:02d}.wav', language='pt', word_timestamps=True, beam_size=5)
+    wh = [[w.start, w.end, w.word.strip()] for sg in segs for w in sg.words]
+    palavras = frases[i].split(); tt = align(palavras, wh)
+    fw += [(tt[k][0] + d, tt[k][1] + d, palavras[k]) for k in range(len(palavras))]
+ins = []
+for i in range(n): ins += ['-i', f'fr/{i:02d}.wav']
+fc = ';'.join(parts) + ';' + ''.join(f'[p{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad=whole_dur=41.067[a]'
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + ins + ['-filter_complex', fc, '-map', '[a]', '-ar', '48000', '-ac', '1', '-t', '41.067', 'voz_final.wav'], check=True)
+tempos = [1.0] * n; offs = [o_start[i] for i in range(n)]
 cs, cur = [], []
 for w in fw:
     if cur and (len(cur) >= 4 or cur[-1][2][-1] in '.,?!:'): cs.append(cur); cur = []
