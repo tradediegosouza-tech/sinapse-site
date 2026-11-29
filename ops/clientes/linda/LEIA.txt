@@ -1,0 +1,3 @@
+Fonte da entrega da semana 2 do Plano Mensal da Linda Reis (29/11/2026): render.py monta a partir de roteiros.json (frases + cena do /estoque/),
+words.json (faster-whisper small), *.wav (voz Gemini Sulafat, atempo 1,10/1,14, pausas encurtadas) e fotos/ (logo, fotos do site dela, tela final aprovada 27/11).
+Para ajustar: edite roteiros.json ou words.json e rode `python3 render.py solidao familia` (precisa de ffmpeg, PIL, Poppins e do estoque do site).
