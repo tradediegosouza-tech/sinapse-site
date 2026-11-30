@@ -20,9 +20,16 @@ def cap(l1,l2,hl):
         y+=100
     t='Conteúdo criado com IA'; d.text(((W-d.textlength(t,font=S))/2,1840),t,font=ImageFont.truetype(G+'Poppins-Regular.ttf',22),fill=(255,255,255,160))
     return im
+def gancho(im):
+    d=ImageDraw.Draw(im); F=ImageFont.truetype(G+'Poppins-Bold.ttf',84)
+    for i,t in enumerate(['Você posta','e nada muda?']):
+        tw=d.textlength(t,font=F); x=(W-tw)/2; y=330+i*120
+        d.rectangle((x-26,y-6,x+tw+26,y+112),fill=ORANGE if i==1 else (255,255,255)); d.text((x,y),t,font=F,fill=DARK)
+    return im
 parts=[]
 for n,(c,l1,l2,dur) in enumerate(cenas):
-    cap(l1,l2,1 if n in (1,3) else 2 if n in (4,5) else 0).save(f'c{n}.png')
+    im0=cap(l1,l2,1 if n in (1,3) else 2 if n in (4,5) else 0)
+    (gancho(im0) if n in (0,1) else im0).save(f'c{n}.png')
     run(['ffmpeg','-y','-loglevel','error','-i',f'{E}/{c}.mp4','-i',f'c{n}.png','-filter_complex',
       f'[0:v]setpts=1.15*PTS,scale=1080:1920,trim=0:{dur},setpts=PTS-STARTPTS[v];[v][1:v]overlay=0:0','-r',str(FPS),'-t',str(dur),
       '-c:v','libx264','-crf','19','-pix_fmt','yuv420p','-an',f'p{n}.mp4']); parts.append(f'p{n}.mp4')
@@ -30,10 +37,10 @@ im=Image.new('RGB',(W,H),DARK); d=ImageDraw.Draw(im)
 d.ellipse((440,300,462,322),fill=TEAL); d.text((476,296),'SINAPSE',font=ImageFont.truetype(G+'Poppins-Bold.ttf',28),fill=(255,255,255))
 for i,t in enumerate(['Reels para psicólogas,','sem você gravar.']):
     d.text(((W-d.textlength(t,font=B))/2,760+i*90),t,font=B,fill=(255,255,255))
-for i,t in enumerate(['1 Reel pronto, com o seu nome,','de presente. Dentro das regras do CFP.']):
+for i,t in enumerate(['1 Reel pronto, com o seu nome, de presente.','Dentro das regras do CFP.']):
     d.text(((W-d.textlength(t,font=S))/2,980+i*50),t,font=S,fill=(200,205,210))
-bt='Peça o seu grátis'; bw=d.textlength(bt,font=SB)
-d.rectangle(((W-bw)/2-40,1160,(W+bw)/2+40,1260),fill=ORANGE); d.text(((W-bw)/2-14,1180),bt,font=SB,fill=DARK); ax=(W+bw)/2+4; d.polygon([(ax,1200),(ax+26,1200),(ax+13,1222)],fill=DARK)
+bt='Comente REEL'; bw=d.textlength(bt,font=SB)
+d.rectangle(((W-bw)/2-40,1160,(W+bw)/2+40,1260),fill=ORANGE); d.text(((W-bw)/2,1180),bt,font=SB,fill=DARK)
 im.save('final.png')
 run(['ffmpeg','-y','-loglevel','error','-loop','1','-i','final.png','-t','3.2','-r',str(FPS),'-c:v','libx264','-crf','19','-pix_fmt','yuv420p','p9.mp4']); parts.append('p9.mp4')
 open('l.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
