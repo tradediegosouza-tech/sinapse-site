@@ -127,7 +127,7 @@ footer a{color:var(--muted)}
   <p class="lead">Você escolhe o tema, a Sinapse entrega o Reel pronto com o seu nome e o seu registro. Você só assiste, aprova e posta. Seu Instagram fica em dia sem roubar as suas noites.</p>
   <div class="hcta" id="cta-topo">
    <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus 10 Reels do mês</a>
-   <ul class="seg"><li>R$ 97/mês</li><li>Garantia de 7 dias</li><li>Cancele quando quiser</li></ul>
+   <ul class="seg"><li>R$ 97/mês</li><li>Garantia de 7 dias</li><li>Cancele quando quiser</li><li class="bonus-chip">🎁 Bônus até 15/12</li></ul>
   </div>
  </div>
  <figure class="tela"><video id="vsl" controls playsinline preload="metadata" poster="https://aisinapse.com.br/studio/vsl-capa.jpg"><source src="https://aisinapse.com.br/studio/vsl-v5.mp4" type="video/mp4"></video>
@@ -233,6 +233,14 @@ footer a{color:var(--muted)}
    <li>1 ajuste por Reel sem gastar crédito</li>
    <li>Cancele quando quiser, sem multa</li>
   </ul>
+  <div id="bonus" style="margin:18px 0;padding:16px;border:1px dashed var(--ac,#3ee6c4);border-radius:14px;text-align:left">
+   <b style="color:var(--ink)">🎁 Bônus para quem assinar até 15/12, 23h59</b>
+   <ul style="margin-top:8px">
+    <li><b>100 Roteiros de Reels por tema</b> (vendido à parte por R$ 37): ideias prontas para os meses seguintes</li>
+    <li><b>Calendário de 30 dias</b> (vendido à parte por R$ 17): o que postar em cada dia do mês</li>
+   </ul>
+   <p style="font-size:14px;opacity:.8;margin-top:6px">Os dois chegam junto com o acesso. Depois de 15/12 o Studio continua, mas sem os bônus.</p>
+  </div>
   <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus 10 Reels do mês</a>
   <div class="garantia"><span class="selo">7<br>dias</span><div><b style="color:var(--ink)">Garantia de 7 dias.</b> Assine, faça os seus Reels e, se não gostar, peça o reembolso: você recebe 100% de volta.</div></div>
  </div>
@@ -295,5 +303,7 @@ fs.forEach(function(o){if(o!==f&&o.classList.contains('on')){o.querySelector('vi
 f.classList.add('on');v.loop=false;v.muted=false;v.controls=true;v.src=v.dataset.full;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});
 try{fbq('trackCustom','PlayReelStudio');}catch(_){}});});})();
 </script>
+<script>/* bônus some sozinho depois do prazo (escassez real) */
+(function(){if(Date.now()>Date.parse('2026-12-16T00:00:00-03:00')){document.querySelectorAll('#bonus,.bonus-chip').forEach(function(e){e.remove()})}})();</script>
 </body>
 </html>
