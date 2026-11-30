@@ -3,153 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sinapse Studio · Reels prontos com o seu nome e registro</title>
-<meta name="description" content="Reels prontos com o seu nome e registro, sem gravar e sem editar. Para psicólogas e terapeutas. 10 Reels por mês, garantia de 7 dias.">
+<title>Sinapse Studio · 10 Reels prontos por mês, sem gravar nem editar</title>
+<meta name="description" content="Para psicólogas e terapeutas: 10 Reels prontos por mês, com o seu nome e registro. Você escolhe o tema, aprova e posta. R$ 97/mês, garantia de 7 dias.">
 <meta name="theme-color" content="#0B0F14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 (function(){var u={};try{var k='sx_id',x=localStorage.getItem(k);if(!x){x='sx'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);localStorage.setItem(k,x);}u.external_id=x;['em','ph','fn'].forEach(function(c){var v=localStorage.getItem('sx_'+c);if(/^[a-f0-9]{64}$/.test(v||''))u[c]=v;});}catch(e){}window.sinapseUD=u;})();fbq('init','1715800203298037',window.sinapseUD);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Sinapse Studio'});
 </script>
 <style>
-:root{--bg:#0B0F14;--card:#121A22;--line:#22303C;--ink:#EEF4F2;--soft:#B6C4C0;--muted:#83948F;--acc:#5EEAD4;--acc-ink:#0B0F14;--warn:#F5B971;--display:"Sora",system-ui,sans-serif;--sans:"IBM Plex Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
+/* VOICE: acolhedora e segura, fala com a psicóloga cansada que cuida de todos
+   IDEA: a página se comporta como a sua semana de conteúdo resolvida
+   PICTURE: o Reel pronto (VSL) em tela de celular, logo abaixo da promessa
+   COLOUR/TYPE: fundo noite #0B0F14, texto claro de alto contraste, menta #5EEAD4 só em ação; Sora + IBM Plex Sans
+   LAYOUT: 1 coluna no celular (promessa, vídeo, botão); 2 colunas só acima de 900px */
+:root{--bg:#0B0F14;--bg2:#0F1620;--card:#131C26;--line:#243442;--ink:#F3F7F6;--soft:#D3DEDB;--muted:#9AACA7;--acc:#5EEAD4;--acc2:#2DD4BF;--acc-ink:#062420;--warm:#FFD58A;--display:"Sora",system-ui,sans-serif;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-.w{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
-h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
-section{padding:52px 0}
-.eb{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
-.sub{color:var(--soft);margin:12px 0 0;max-width:58ch}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font:700 18px var(--display);text-decoration:none;border:0;cursor:pointer;width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.w{max-width:1040px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance;line-height:1.1}
+h2{font-size:clamp(26px,4.2vw,38px)}
+p{margin:0}
+section{padding:56px 0}
+.band{background:var(--bg2);border-block:1px solid var(--line)}
+.eb{display:block;font:600 14px var(--sans);color:var(--acc);margin-bottom:10px}
+.lead{color:var(--soft);font-size:18px;margin-top:14px;max-width:60ch}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:0 24px;border-radius:16px;background:linear-gradient(180deg,var(--acc),var(--acc2));color:var(--acc-ink);font:800 18px var(--display);text-decoration:none;border:0;cursor:pointer;width:100%;box-shadow:0 10px 30px rgba(45,212,191,.28);text-align:center;line-height:1.2}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn small{font:500 14px var(--sans);opacity:.8}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:10px 0 0;padding:0;list-style:none;color:var(--soft);font-size:14px}
+.seg li::before{content:"✓ ";color:var(--acc);font-weight:700}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
 .logo{font:700 20px var(--display)}.logo b{color:var(--acc)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding:20px 0 44px}
-.hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.06}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.preco-box{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.preco s{color:var(--muted);font-size:17px}
-.preco strong{font:700 40px/1 var(--display)}
-.preco span{color:var(--soft);font-size:15px}
-.mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;color:var(--soft);font-size:14px}
-.mini li::before{content:"✓ ";color:var(--acc)}
-.vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.vids figure{margin:0}
-.rv{position:relative;margin:0;cursor:pointer}.rv .som{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:rgba(11,15,20,.82);color:var(--ink);font:600 13px var(--sans);padding:7px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}.rv.on .som{display:none}
-.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#000;border:1px solid var(--line)}
-.vids figcaption{font-size:13px;color:var(--muted);margin-top:6px}
-.cmp{margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.cmp .row{display:grid;grid-template-columns:1.1fr 1fr 1fr}
-.cmp .row>div{padding:13px 14px;border-bottom:1px solid var(--line);font-size:15px}
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr;gap:26px;padding:12px 0 48px}
+.hero h1{font-size:clamp(34px,7.4vw,56px);line-height:1.04}
+.hero .lead{font-size:clamp(17px,2.4vw,20px)}
+.tela{margin:0 auto;width:100%;max-width:340px;background:#000;border-radius:28px;padding:8px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.tela video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000}
+.tela figcaption{font-size:13px;color:var(--muted);text-align:center;padding:8px 4px 2px}
+.hcta{display:flex;flex-direction:column;gap:4px;max-width:460px}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:48px}.tela{max-width:360px}.hcta{margin-top:26px}}
+@media (max-width:899px){.hcta{margin:0 auto;width:100%}}
+/* DOR */
+.dor{display:grid;gap:12px;margin-top:26px;padding:0;list-style:none}
+.dor li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--soft)}
+.dor li b{color:var(--ink);display:block;font:600 17px var(--display);margin-bottom:2px}
+.virada{margin-top:26px;font:600 clamp(20px,3vw,26px)/1.35 var(--display);color:var(--ink)}
+.virada span{color:var(--acc)}
+/* PASSOS */
+.passos{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p}
+.passos li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:800 16px var(--display);margin-bottom:12px}
+.passos b{display:block;font:700 19px var(--display);margin-bottom:6px}
+.passos p{color:var(--soft);font-size:16px}
+.tempo{margin-top:18px;color:var(--warm);font-weight:600}
+/* EXEMPLOS */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:26px auto 0}
+.rv{position:relative;margin:0;cursor:pointer}
+.rv video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000;border:1px solid var(--line)}
+.rv .som{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);background:rgba(11,15,20,.85);color:var(--ink);font:600 13px var(--sans);padding:7px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.rv.on .som{display:none}
+.rv figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
+.vem{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;color:var(--soft)}
+.vem li::before{content:"✓ ";color:var(--acc);font-weight:700}
+/* COMPARA */
+.cmp{margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.cmp .row{display:grid;grid-template-columns:1fr 1fr 1fr}
+.cmp .row>div{padding:14px;border-bottom:1px solid var(--line);font-size:15.5px}
 .cmp .row:last-child>div{border-bottom:0}
-.cmp .h>div{font:700 14px var(--display);background:var(--card)}
+.cmp .h>div{font:700 14.5px var(--display);background:#17222D}
 .cmp .row>div:first-child{color:var(--muted)}
+.cmp .row>div:nth-child(2){color:var(--soft)}
 .cmp .row>div:last-child{color:var(--acc);font-weight:600}
-.passos{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:p}
-.passos li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.passos li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 15px var(--display);margin-bottom:10px}
-.passos b{display:block;font:600 18px var(--display);margin-bottom:4px}
-.passos p{margin:0;color:var(--soft);font-size:15px}
-.temas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
-.temas li{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:6px 14px;font-size:15px}
-.etica{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--soft);font-size:15px}
+/* ETICA + PARA QUEM */
+.etica{margin-top:22px;background:linear-gradient(160deg,#10302B,#121C26);border:1px solid #2A5A52;border-radius:18px;padding:20px;color:var(--soft)}
 .etica b{color:var(--ink)}
-.oferta{background:linear-gradient(160deg,#123A35,#0F1C24);border:1px solid #2A5A52;border-radius:24px;padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
-.oferta .preco{justify-content:center}
-.oferta ul{list-style:none;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px;color:var(--soft)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.duas div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.duas h3{font-size:18px;margin-bottom:10px}
+.duas ul{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:6px}
+/* OFERTA */
+.oferta{background:linear-gradient(160deg,#123A35,#0F1C24);border:1px solid #2F6A60;border-radius:26px;padding:32px 22px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;max-width:620px;margin:0 auto}
+.preco{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.preco strong{font:800 52px/1 var(--display)}
+.preco span{color:var(--soft)}
+.porreel{color:var(--warm);font-weight:600}
+.oferta ul{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:8px;color:var(--soft);width:100%;max-width:440px}
 .oferta ul li::before{content:"✓ ";color:var(--acc);font-weight:700}
-.gratis{display:block;text-align:center;color:var(--acc);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-.garantia{display:flex;gap:12px;align-items:center;text-align:left;color:var(--soft);font-size:15px;max-width:520px}
-.garantia span{font-size:30px}
-details{border-bottom:1px solid var(--line);padding:15px 0}
-summary{cursor:pointer;font:600 17px var(--display);list-style:none;display:flex;justify-content:space-between;gap:10px}
+.garantia{display:flex;gap:14px;align-items:center;text-align:left;color:var(--soft);font-size:15.5px;background:rgba(0,0,0,.22);border-radius:14px;padding:14px 16px;width:100%;max-width:460px}
+.selo{flex:0 0 52px;height:52px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;font:800 14px/1 var(--display);color:var(--acc);text-align:center}
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 17.5px var(--display);list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--acc)}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{color:var(--soft);margin:8px 0 0;font-size:16px}
-.fund{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
-.fund .av{flex:0 0 64px;height:64px;border-radius:50%;background:#1C2C2A;display:grid;place-items:center;font:700 22px var(--display);color:var(--acc)}
-.fund p{margin:0;color:var(--soft);font-size:15px}
-footer{color:var(--muted);font-size:13px;padding:28px 0 120px;border-top:1px solid var(--line)}
+details p{color:var(--soft);margin-top:8px;font-size:16.5px}
+details a{color:var(--acc)}
+.fim{text-align:center;max-width:620px;margin:0 auto}
+.fim .lead{margin:14px auto 22px}
+footer{color:var(--muted);font-size:13.5px;padding:28px 0 130px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(11,15,20,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:none}
-@media (max-width:820px){.hero{grid-template-columns:1fr}.passos{grid-template-columns:1fr}.barra{display:block}}
-@media (max-width:520px){.cmp .row{grid-template-columns:.9fr 1fr 1fr}.cmp .row>div{padding:11px 9px;font-size:13.5px}}
-</style>
-<style>
-.ok{background:#12302B;border:1px solid #2A5A52;color:var(--acc);border-radius:14px;padding:12px 16px;font-weight:600;text-align:center;margin:14px 0 0}
-.box{max-width:640px;margin:0 auto;text-align:center}
-.box h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:18px}
-.box .sub{margin:12px auto 0}
-.lista{list-style:none;margin:22px auto 0;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px;max-width:520px;color:var(--soft)}
-.lista li::before{content:"✓ ";color:var(--acc);font-weight:700}
-.vids{max-width:420px;margin:26px auto 0}
-.cta{margin:26px auto 0;max-width:520px;display:flex;flex-direction:column;gap:12px;align-items:center}
-cakto-upsell-accept::part(button){background:#FFB547;box-shadow:0 6px 24px rgba(255,181,71,.35);color:#0B0F14;font:700 18px "Sora",system-ui,sans-serif;min-height:58px;border-radius:14px;width:100%;padding:0 22px}
-cakto-upsell-reject::part(button){color:#83948F;font-size:15px}
-cakto-upsell-buttons{display:block;width:100%}
-.nota{color:var(--muted);font-size:14px;margin-top:10px}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(11,15,20,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:none;backdrop-filter:blur(8px)}
+.barra .btn{min-height:54px;font-size:17px}
+@media (max-width:820px){.passos{grid-template-columns:1fr}.barra{display:block}.duas{grid-template-columns:1fr}}
+@media (max-width:520px){section{padding:44px 0}.vem{grid-template-columns:1fr}.cmp .row>div{padding:11px 9px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="w">
 <nav class="nav"><span class="logo">Sinapse <b>Studio</b></span></nav>
-<section class="hero" style="grid-template-columns:minmax(0,1fr) minmax(0,.8fr)">
+
+<!-- 1. PROMESSA -->
+<section class="hero">
  <div>
   <span class="eb">Para psicólogas e terapeutas</span>
-  <h1>Seus Reels <em>prontos</em>, com o seu nome e registro.</h1>
-  <p class="sub">Sem gravar. Sem editar. Você escolhe o tema, aprova o vídeo e posta. Tudo pensado dentro das regras de publicidade do seu conselho.</p>
-  <div class="preco-box">
-   <div class="preco"><strong>R$ 97</strong><span>por mês · 10 Reels · R$ 9,70 cada</span></div>
-   <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus Reels prontos</a>
-   <ul class="mini"><li>Garantia de 7 dias</li><li>Cancele quando quiser</li><li>1 ajuste por Reel sem gastar crédito</li></ul>
+  <h1>10 Reels prontos por mês, com o seu nome. Sem gravar e sem editar nada.</h1>
+  <p class="lead">Você escolhe o tema, a Sinapse entrega o Reel pronto com o seu nome e o seu registro. Você só assiste, aprova e posta. Seu Instagram fica em dia sem roubar as suas noites.</p>
+  <div class="hcta" id="cta-topo">
+   <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus 10 Reels do mês</a>
+   <ul class="seg"><li>R$ 97/mês</li><li>Garantia de 7 dias</li><li>Cancele quando quiser</li><li class="bonus-chip">🎁 Bônus até 15/12</li></ul>
   </div>
  </div>
- <figure style="margin:0"><video id="vsl" controls playsinline preload="metadata" poster="/studio/vsl-capa.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#000;border:1px solid var(--line)"><source src="/studio/vsl-v5.mp4" type="video/mp4"></video>
- <figcaption style="font-size:13px;color:var(--muted);margin-top:6px">A Lívia é a assistente de IA da Sinapse. 1 minuto.</figcaption></figure>
+ <figure class="tela"><video id="vsl" controls playsinline preload="metadata" poster="https://aisinapse.com.br/studio/vsl-capa.jpg"><source src="https://aisinapse.com.br/studio/vsl-v5.mp4" type="video/mp4"></video>
+  <figcaption>Veja em 1 minuto como funciona</figcaption></figure>
 </section>
-<section>
- <span class="eb">Como funciona</span><h2>3 passos, sem câmera</h2>
- <ol class="passos">
-  <li><b>Escolha</b><p>O tema, o objetivo e o seu jeito de falar: acolhedor, didático, simples, reflexivo ou encorajador.</p></li>
-  <li><b>A gente faz</b><p>O Reel sai com roteiro, voz, cenas, legenda e a faixa com o seu nome e registro.</p></li>
-  <li><b>Você aprova</b><p>Assista, aprove ou peça 1 ajuste. Depois é só baixar e postar.</p></li>
- </ol>
-</section>
-<section>
- <span class="eb">Exemplos</span><h2>Reels feitos pela Sinapse</h2>
- <div class="vids" style="max-width:520px">
- <figure class="rv"><video muted loop playsinline preload="none" poster="/reel-176.jpg" data-previa="/reel-176-previa.mp4" data-full="/reel-176.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Ansiedade antecipatória</figcaption></figure>
- <figure class="rv"><video muted loop playsinline preload="none" poster="/reel-170.jpg" data-previa="/reel-170-previa.mp4" data-full="/reel-170.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Checar o celular</figcaption></figure>
+</div>
+
+<!-- 2. DOR -->
+<section class="band">
+ <div class="w">
+  <span class="eb">Você se reconhece?</span>
+  <h2>Você cuida de todo mundo. O seu Instagram fica para depois.</h2>
+  <p class="lead" style="margin:10px 0 16px">Você estudou anos para fazer o que faz, certo? Sabe explicar ansiedade, limites e luto melhor do que muita gente que aparece no seu feed, né? E mesmo assim, na hora de postar, a semana acaba e o Reel não sai. Se isso é você, a culpa não é sua: falta tempo, não falta conteúdo.</p>
+  <ul class="dor">
+   <li><b>O último atendimento acaba e não sobra energia.</b>Abrir o Canva às 22h para fazer um post é a última coisa que você quer.</li>
+   <li><b>Você sabe muito, mas trava na hora de transformar em vídeo.</b>Roteiro, gravação, corte, legenda: cada Reel vira uma noite inteira.</li>
+   <li><b>Dá medo de errar no código de ética.</b>Na dúvida sobre o que pode ou não pode postar, o perfil fica parado.</li>
+   <li><b>E o perfil parado parece consultório fechado.</b>Para quem chega até ele, a última postagem de semanas atrás diz mais que a sua formação.</li>
+  </ul>
+  <p class="virada">E se o seu conteúdo chegasse <span>pronto</span>, e você só precisasse aprovar?</p>
+  <p class="lead" style="margin-top:14px">Agora imagine: domingo à noite você abre o celular, assiste aos Reels da semana com o seu nome, aprova e programa. Leva o tempo de um café. O único problema? Você vai ter Reel guardado para as próximas semanas e vai precisar escolher qual postar primeiro.</p>
  </div>
- <div class="etica"><b>Ética em primeiro lugar.</b> Nenhum Reel promete cura, resultado, seguidores ou pacientes. Você revisa e aprova cada vídeo antes de postar.</div>
 </section>
+
+<!-- 3. SOLUÇÃO -->
+<div class="w">
 <section>
+ <span class="eb">Como funciona</span>
+ <h2>3 passos. Nenhuma câmera.</h2>
+ <ol class="passos">
+  <li><b>Você escolhe</b><p>O tema e o seu jeito de falar: acolhedor, didático, simples, reflexivo ou encorajador.</p></li>
+  <li><b>A gente faz</b><p>Roteiro, voz, cenas que combinam com cada frase, legenda e a faixa com o seu nome e registro.</p></li>
+  <li><b>Você aprova e posta</b><p>Assista. Gostou, baixe e poste. Quer mudar algo? Peça 1 ajuste por Reel sem gastar crédito.</p></li>
+ </ol>
+ <p class="tempo">Seu trabalho por Reel: o tempo de assistir a menos de 1 minuto de vídeo.</p>
+</section>
+
+<!-- 4. PROVA -->
+<section>
+ <span class="eb">Veja com os seus olhos</span>
+ <h2>Reels feitos pela Sinapse</h2>
+ <p class="lead">Toque no vídeo para assistir com som.</p>
+ <div class="vids">
+  <figure class="rv"><video muted loop playsinline preload="none" poster="https://aisinapse.com.br/reel-176.jpg" data-previa="https://aisinapse.com.br/reel-176-previa.mp4" data-full="https://aisinapse.com.br/reel-176.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Ansiedade antecipatória</figcaption></figure>
+  <figure class="rv"><video muted loop playsinline preload="none" poster="https://aisinapse.com.br/reel-170.jpg" data-previa="https://aisinapse.com.br/reel-170-previa.mp4" data-full="https://aisinapse.com.br/reel-170.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Checar o celular</figcaption></figure>
+ </div>
+ <h3 style="margin-top:34px;font-size:20px">O que vem em cada Reel</h3>
+ <ul class="vem">
+  <li><b>Gancho nos primeiros segundos:</b> para quem está rolando o feed parar no seu vídeo</li>
+  <li><b>Roteiro educativo no seu tema:</b> você mostra o que sabe sem escrever nada</li>
+  <li><b>Voz narrada:</b> você não precisa aparecer nem gravar</li>
+  <li><b>Cenas que mostram o que a frase diz:</b> o vídeo fica fácil de entender</li>
+  <li><b>Legenda na tela:</b> funciona até para quem assiste sem som</li>
+  <li><b>Faixa com o seu nome e registro:</b> quem assiste sabe que o conteúdo é seu</li>
+ </ul>
+</section>
+
+<!-- 5. COMPARAÇÃO -->
+<section>
+ <span class="eb">Antes e depois</span>
+ <h2>A diferença na sua semana</h2>
+ <div class="cmp" role="table">
+  <div class="row h" role="row"><div role="columnheader"></div><div role="columnheader">Fazendo sozinha</div><div role="columnheader">Com o Studio</div></div>
+  <div class="row" role="row"><div>Gravar</div><div>Você na câmera</div><div>Não precisa</div></div>
+  <div class="row" role="row"><div>Editar</div><div>Horas no app</div><div>Chega pronto</div></div>
+  <div class="row" role="row"><div>Roteiro</div><div>Página em branco</div><div>Feito para você</div></div>
+  <div class="row" role="row"><div>Ética</div><div>Insegurança</div><div>Sem promessas, você revisa</div></div>
+  <div class="row" role="row"><div>Custo</div><div>Suas noites</div><div>R$ 9,70 por Reel</div></div>
+ </div>
+ <div class="etica"><b>Ética em primeiro lugar.</b> Nenhum Reel promete cura, resultado, seguidores ou pacientes. O conteúdo é educativo, e você revisa e aprova cada vídeo antes de postar.</div>
+</section>
+
+<!-- 5b. POR QUE É DIFERENTE -->
+<section>
+ <span class="eb">Por que é diferente</span>
+ <h2>Não é modelo pronto de Canva nem texto de IA para você montar</h2>
+ <ul class="vem">
+  <li><b>Chega o vídeo, não a tarefa:</b> roteiro, voz, cenas e legenda já montados. Não tem nada para editar.</li>
+  <li><b>Feito para a saúde:</b> conteúdo educativo, sem promessa de cura ou de resultado, pensado para as regras do seu conselho.</li>
+  <li><b>Com a sua assinatura:</b> o seu nome e o seu registro em todo Reel, no tom que você escolheu.</li>
+ </ul>
+</section>
+
+<!-- 6. PARA QUEM -->
+<section>
+ <span class="eb">É para você?</span>
+ <h2>Feito para quem quer presença, sem virar produtora de vídeo</h2>
+ <div class="duas">
+  <div><h3>É para você se...</h3><ul><li>é psicóloga ou terapeuta e quer postar com constância</li><li>não quer aparecer nem gravar</li><li>prefere usar o seu tempo com os seus pacientes</li><li>quer conteúdo educativo, sem sensacionalismo</li></ul></div>
+  <div><h3>Não é para você se...</h3><ul><li>quer promessas de seguidores ou de agenda cheia</li><li>faz questão de gravar tudo com o próprio rosto</li><li>não quer revisar o que vai postar</li></ul></div>
+ </div>
+</section>
+
+<!-- 7. OFERTA -->
+<section id="oferta">
  <div class="oferta">
   <span class="eb" style="margin:0">Sinapse Studio</span>
+  <h2 style="font-size:clamp(24px,4vw,32px)">Tudo o que você precisa para o mês</h2>
   <div class="preco"><strong>R$ 97</strong><span>/mês</span></div>
-  <ul><li>10 Reels prontos por mês (R$ 9,70 cada)</li><li>Com o seu nome e registro</li><li>1 ajuste por Reel sem gastar crédito</li><li>Cancele quando quiser</li></ul>
-  <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus Reels prontos</a>
-  <div class="garantia"><span>🛡️</span><div><b style="color:var(--ink)">Garantia de 7 dias.</b> Não gostou? Peça o reembolso e receba 100% de volta.</div></div>
+  <p class="porreel">10 Reels = R$ 9,70 cada · cerca de R$ 3,23 por dia</p>
+  <div style="margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);text-align:left;font-size:15px">
+   <b style="color:var(--ink)">Tudo o que você leva assinando até 15/12:</b>
+   <div style="display:flex;justify-content:space-between;margin-top:6px"><span>10 Reels prontos no mês</span><span>R$ 97</span></div>
+   <div class="bonus-chip" style="display:flex;justify-content:space-between"><span>🎁 100 Roteiros de Reels</span><span>R$ 37</span></div>
+   <div class="bonus-chip" style="display:flex;justify-content:space-between"><span>🎁 Calendário de 30 dias</span><span>R$ 17</span></div>
+   <div class="bonus-chip" style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);margin-top:6px;padding-top:6px"><span>Valor somado</span><span>R$ 151</span></div>
+   <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--ink)"><span>Você paga</span><span>R$ 97/mês</span></div>
+  </div>
+  <ul>
+   <li>10 Reels prontos por mês</li>
+   <li>Com o seu nome e registro</li>
+   <li>Você escolhe o tema e o tom</li>
+   <li>1 ajuste por Reel sem gastar crédito</li>
+   <li>Cancele quando quiser, sem multa</li>
+  </ul>
+  <div id="bonus" style="margin:18px 0;padding:16px;border:1px dashed var(--ac,#3ee6c4);border-radius:14px;text-align:left">
+   <b style="color:var(--ink)">🎁 Bônus para quem assinar até 15/12, 23h59</b>
+   <ul style="margin-top:8px">
+    <li><b>100 Roteiros de Reels por tema</b> (vendido à parte por R$ 37): ideias prontas para os meses seguintes</li>
+    <li><b>Calendário de 30 dias</b> (vendido à parte por R$ 17): o que postar em cada dia do mês</li>
+   </ul>
+   <p style="font-size:14px;opacity:.8;margin-top:6px">Os dois chegam junto com o acesso. Depois de 15/12 o Studio continua, mas sem os bônus.</p>
+  </div>
+  <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus 10 Reels do mês</a>
+  <div class="garantia"><span class="selo">7<br>dias</span><div><b style="color:var(--ink)">Garantia de 7 dias.</b> Assine, faça os seus Reels e, se não gostar, peça o reembolso: você recebe 100% de volta.</div></div>
  </div>
 </section>
+
+<!-- 8. OBJEÇÕES -->
 <section>
  <span class="eb">Dúvidas</span>
- <details><summary>Preciso aparecer ou gravar alguma coisa?</summary><p>Não. Você escolhe o tema e o jeito de falar; o Reel chega pronto, com voz e cenas.</p></details>
+ <h2>Perguntas que outras psicólogas fazem</h2>
+ <div style="margin-top:14px">
+ <details><summary>Preciso aparecer ou gravar alguma coisa?</summary><p>Não. Você escolhe o tema e o jeito de falar. O Reel chega pronto, com voz e cenas.</p></details>
  <details><summary>O vídeo usa o meu rosto ou a minha voz?</summary><p>Não. Os Reels usam cenas e voz de IA, com o seu nome e registro na faixa.</p></details>
- <details><summary>E se eu não gostar de um Reel?</summary><p>Você pede 1 ajuste por Reel sem gastar crédito. E tem 7 dias de garantia no plano.</p></details>
- <details><summary>Posso cancelar?</summary><p>Sim, quando quiser. Você continua vendo e baixando o que já foi feito.</p></details>
+ <details><summary>Isso está dentro das regras do meu conselho?</summary><p>Os Reels são educativos e nunca prometem cura, resultado ou pacientes. Como a responsabilidade pelo que vai ao ar é sua, você assiste e aprova cada um antes de postar.</p></details>
+ <details><summary>E se eu não gostar de um Reel?</summary><p>Você pede 1 ajuste por Reel sem gastar crédito. E o plano tem 7 dias de garantia com reembolso de 100%.</p></details>
+ <details><summary>Não tenho tempo nem para aprovar...</summary><p>Aprovar é assistir a um vídeo de menos de 1 minuto. É o único passo que fica com você.</p></details>
+ <details><summary>Posso ver um Reel com o meu nome antes de assinar?</summary><p>Pode. Peça uma <a href="https://aisinapse.com.br/amostra-agora/?origem=studio-faq">amostra grátis aqui</a>.</p></details>
+ <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, sem multa. Você continua com o que já foi feito.</p></details>
+ </div>
 </section>
-<footer>© 2026 Sinapse · Reels educativos feitos com IA. Você revisa e aprova cada um antes de postar. Nunca prometemos cura ou resultado. Dúvidas: contato@aisinapse.com.br</footer>
+
+<!-- 9. CHAMADA FINAL -->
+<section class="fim">
+ <h2>Seu próximo mês de conteúdo pode chegar pronto.</h2>
+ <p class="lead">Escolha os temas hoje, aprove os seus Reels e volte a usar as suas noites para você.</p>
+ <a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus 10 Reels do mês</a>
+ <ul class="seg"><li>R$ 97/mês</li><li>Garantia de 7 dias</li><li>Cancele quando quiser</li></ul>
+ <p style="margin-top:22px;font-size:15px;opacity:.85;max-width:560px;margin-left:auto;margin-right:auto"><b>P.S.</b> Você não precisa decidir no escuro: assine, faça os seus primeiros Reels e, se não gostar, peça o reembolso em até 7 dias. Prefere ver antes? <a href="https://aisinapse.com.br/amostra-agora/?origem=studio-ps">Peça 1 Reel grátis com o seu nome</a>.</p>
+</section>
+
+<footer>© 2026 Sinapse · Reels educativos feitos com IA. Você revisa e aprova cada um antes de postar. Nunca prometemos cura, resultado, seguidores ou pacientes. Dúvidas: contato@aisinapse.com.br</footer>
 </div>
-<div class="barra"><a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus Reels prontos · R$ 97/mês</a></div>
+<div class="barra"><a class="btn" href="https://pay.cakto.com.br/pmbpk9v" data-ck>Quero meus Reels · R$ 97/mês</a></div>
+
 <script>/* 25/11: teste A/B da VSL (v5 x v6; v3 e v4 só por ?vsl=) + segundos assistidos -> n8n sinapse-vsl-evento */
-(function(){var V={v3:'/studio/vsl-v3.mp4',v4:'/studio/vsl-v4.mp4',v5:'/studio/vsl-v5.mp4',v6:'/studio/vsl-v6.mp4'},SORT=['v5','v6'],URL='https://n8n.produtodesaude.com.br/webhook/sinapse-vsl-evento';
+(function(){var B='https://aisinapse.com.br',V={v3:B+'/studio/vsl-v3.mp4',v4:B+'/studio/vsl-v4.mp4',v5:B+'/studio/vsl-v5.mp4',v6:B+'/studio/vsl-v6.mp4'},SORT=['v5','v6'],URL='https://n8n.produtodesaude.com.br/webhook/sinapse-vsl-evento';
 var vid=document.getElementById('vsl');if(!vid)return;var q=new URLSearchParams(location.search),ver=q.get('vsl'),sid;
 try{if(!V[ver]){ver=localStorage.getItem('sx_vsl');if(SORT.indexOf(ver)<0)ver=SORT[Math.random()<0.5?0:1];}localStorage.setItem('sx_vsl',ver);
 sid=localStorage.getItem('sx_id')||('s'+Date.now().toString(36));}catch(e){if(!V[ver])ver=SORT[Math.random()<0.5?0:1];sid='s'+Date.now().toString(36);}
@@ -175,7 +310,9 @@ fs.forEach(function(f){var v=f.querySelector('video');if(io)io.observe(f);else{v
 f.addEventListener('click',function(){if(f.classList.contains('on'))return;
 fs.forEach(function(o){if(o!==f&&o.classList.contains('on')){o.querySelector('video').pause();}});
 f.classList.add('on');v.loop=false;v.muted=false;v.controls=true;v.src=v.dataset.full;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});
-try{fbq('trackCustom','PlayReelUpsell');}catch(_){}});});})();
+try{fbq('trackCustom','PlayReelStudio');}catch(_){}});});})();
 </script>
+<script>/* bônus some sozinho depois do prazo (escassez real) */
+(function(){if(Date.now()>Date.parse('2026-12-16T00:00:00-03:00')){document.querySelectorAll('#bonus,.bonus-chip').forEach(function(e){e.remove()})}})();</script>
 </body>
 </html>
