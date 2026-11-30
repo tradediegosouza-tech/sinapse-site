@@ -62,5 +62,155 @@
     "FINAL"
    ]
   ]
+ },
+ "promessas": {
+  "titulo": "Promessas de Ano Novo",
+  "gancho": "Por que a promessa não dura?",
+  "frases": [
+   [
+    "Por que a promessa de Ano Novo não dura?",
+    "impacto-espelho-01"
+   ],
+   [
+    "Toda virada a gente jura que agora vai ser diferente.",
+    "procrastinacao-01"
+   ],
+   [
+    "E, em março, lá estamos nós, no mesmo lugar.",
+    "autossabotagem-01"
+   ],
+   [
+    "Freud mostrou que aquilo que não é escutado tende a se repetir.",
+    "terapia-sessao-01"
+   ],
+   [
+    "Não é falta de força de vontade: é uma história pedindo para ser entendida.",
+    "pensativa-alivio-00"
+   ],
+   [
+    "Se esse tema faz sentido para você, procure acompanhamento psicológico. Contato no Direct ou pelo link da bio.",
+    "FINAL"
+   ]
+  ]
+ },
+ "bastar": {
+  "titulo": "Por que nada parece bastar?",
+  "gancho": "Por que nada parece bastar?",
+  "frases": [
+   [
+    "Por que nada parece bastar?",
+    "impacto-silencio-01"
+   ],
+   [
+    "Você conquista o que queria e, logo depois, o vazio volta.",
+    "depressao-02"
+   ],
+   [
+    "Lacan dizia que o desejo vai sempre além do objeto.",
+    "terapia-sessao-02"
+   ],
+   [
+    "Nenhum presente, compra ou conquista fecha essa falta, e ela não é defeito seu.",
+    "compulsao-01"
+   ],
+   [
+    "Entender o que você deseja de verdade pode trazer mais paz do que ter mais.",
+    "alivio-02"
+   ],
+   [
+    "Se esse tema faz sentido para você, procure acompanhamento psicológico. Contato no Direct ou pelo link da bio.",
+    "FINAL"
+   ]
+  ]
+ },
+ "saudade": {
+  "titulo": "Saudade nas festas",
+  "gancho": "A cadeira vazia na ceia",
+  "frases": [
+   [
+    "A cadeira vazia na ceia.",
+    "luto-01"
+   ],
+   [
+    "Nas festas, a falta de quem partiu costuma doer mais.",
+    "impacto-chuva-01"
+   ],
+   [
+    "Freud chamou de luto o trabalho lento de se despedir do que amamos.",
+    "terapia-sessao-01"
+   ],
+   [
+    "Ele não tem prazo, e não pede que você esqueça.",
+    "impacto-choro-01"
+   ],
+   [
+    "Aos poucos, a dor pode ganhar outro lugar: o da lembrança.",
+    "alivio-01"
+   ],
+   [
+    "Se esse tema faz sentido para você, procure acompanhamento psicológico. Contato no Direct ou pelo link da bio.",
+    "FINAL"
+   ]
+  ]
+ },
+ "dizerno": {
+  "titulo": "Dizer não sem culpa",
+  "gancho": "Por que é tão difícil dizer não?",
+  "frases": [
+   [
+    "Por que é tão difícil dizer não?",
+    "impacto-porta-01"
+   ],
+   [
+    "Você aceita mais um compromisso e depois se cobra por ter aceitado.",
+    "ansiedade-02"
+   ],
+   [
+    "Muitas vezes, o sim vem do medo de perder o lugar no desejo do outro.",
+    "relacionamento-02"
+   ],
+   [
+    "Mas quem vive só para atender o outro acaba se perdendo de si.",
+    "autoestima-01"
+   ],
+   [
+    "Dizer não também é uma forma de cuidar do laço.",
+    "autocuidado-01"
+   ],
+   [
+    "Se esse tema faz sentido para você, procure acompanhamento psicológico. Contato no Direct ou pelo link da bio.",
+    "FINAL"
+   ]
+  ]
+ },
+ "balanco": {
+  "titulo": "E se o ano não deu certo?",
+  "gancho": "E se o seu ano não deu certo?",
+  "frases": [
+   [
+    "E se o seu ano não deu certo?",
+    "impacto-espelho-01"
+   ],
+   [
+    "Dezembro chega com balanços, metas e a vida dos outros brilhando nas redes.",
+    "ansiedade-03"
+   ],
+   [
+    "A comparação costuma medir você com uma régua que nem é sua.",
+    "autoestima-02"
+   ],
+   [
+    "Para a psicanálise, cada sujeito tem seu próprio tempo, e ele não cabe numa lista.",
+    "terapia-sessao-02"
+   ],
+   [
+    "Talvez a pergunta não seja o que faltou, e sim o que você quer daqui para frente.",
+    "pensativa-alivio-00"
+   ],
+   [
+    "Se esse tema faz sentido para você, procure acompanhamento psicológico. Contato no Direct ou pelo link da bio.",
+    "FINAL"
+   ]
+  ]
  }
 }
