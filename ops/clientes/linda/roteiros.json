@@ -212,5 +212,45 @@
     "FINAL"
    ]
   ]
+ },
+ "sumir": {
+  "titulo": "Vontade de largar tudo e sumir",
+  "gancho": "Está com vontade de largar tudo e sumir?",
+  "corte": "profissional",
+  "frases": [
+   [
+    "Está com vontade de largar tudo e sumir?",
+    "burnout-02"
+   ],
+   [
+    "Tem dia em que dá vontade de desligar o celular, fechar a porta e ir para um lugar onde ninguém saiba o seu nome.",
+    "impacto-porta-01"
+   ],
+   [
+    "O que você imagina que encontraria lá?",
+    "pensativa-alivio-00"
+   ],
+   [
+    "Silêncio? Descanso?",
+    "impacto-silencio-01"
+   ],
+   [
+    "A liberdade de dizer: hoje eu não posso, sem precisar se explicar?",
+    "alivio-02"
+   ],
+   [
+    "Talvez essa vontade esteja dizendo algo sobre o modo como você tem vivido.",
+    "depressao-02"
+   ],
+   [
+    "Do que, exatamente, você precisa se afastar para voltar a ter um pouco de espaço na sua própria vida?",
+    "autocuidado-01"
+   ],
+   [
+    "Se precisar de uma escuta profissional, clique no link da bio e vamos agendar.",
+    "FINAL"
+   ]
+  ],
+  "tela_final": "fotos/tela-final-agendar.png"
  }
 }

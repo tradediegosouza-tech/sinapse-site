@@ -15,7 +15,7 @@ FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf'
 FONT_B = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 VINHO = (94, 29, 33, 255)
 CREME = (248, 242, 233, 255)
-FOTO = {'solidao': 'fotos/foto-estudio.jpg', 'familia': 'fotos/foto-lobby.jpg', 'promessas': 'fotos/foto-estudio.jpg', 'bastar': 'fotos/foto-lobby.jpg', 'saudade': 'fotos/foto-estudio.jpg', 'dizerno': 'fotos/foto-lobby.jpg', 'balanco': 'fotos/foto-estudio.jpg'}
+FOTO = {'solidao': 'fotos/foto-estudio.jpg', 'familia': 'fotos/foto-lobby.jpg', 'promessas': 'fotos/foto-estudio.jpg', 'bastar': 'fotos/foto-lobby.jpg', 'saudade': 'fotos/foto-estudio.jpg', 'dizerno': 'fotos/foto-lobby.jpg', 'balanco': 'fotos/foto-estudio.jpg', 'sumir': 'fotos/foto-lobby.jpg'}
 
 def norm(w):
     w = unicodedata.normalize('NFD', w.lower()); w = ''.join(c for c in w if unicodedata.category(c) != 'Mn')
@@ -147,12 +147,12 @@ def build(key):
     # frase final (convite): divide em foto dela (até 'psicológico.') e tela final
     last = len(frases) - 1
     idx_last = [k for k, o in enumerate(owner) if o == last]
-    cut = next(al[k][1] for k in idx_last if al[k][2].lower().startswith('psicol'))
+    cut = next(al[k][1] for k in idx_last if norm(al[k][2]).startswith(norm(R.get('corte', 'psicol'))))
     plan = []
     for i, (txt, cena) in enumerate(frases):
         if cena == 'FINAL':
             plan.append(('foto', FOTO[key], starts[i], cut + 0.15))
-            plan.append(('final', 'fotos/tela-final.png', cut + 0.15, ends[i]))
+            plan.append(('final', R.get('tela_final', 'fotos/tela-final.png'), cut + 0.15, ends[i]))
         else:
             plan.append(('cena', f'{ESTOQUE}/{cena}.mp4', starts[i], ends[i]))
     parts = []
