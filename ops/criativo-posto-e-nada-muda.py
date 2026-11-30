@@ -1,0 +1,44 @@
+import subprocess
+from PIL import Image, ImageDraw, ImageFont
+W,H,FPS=1080,1920,30
+E='/home/claude/sinapse-site/estoque'; G='/usr/share/fonts/truetype/google-fonts/'
+B=ImageFont.truetype(G+'Poppins-Bold.ttf',62); S=ImageFont.truetype(G+'Poppins-Regular.ttf',34); SB=ImageFont.truetype(G+'Poppins-Bold.ttf',40)
+TEAL=(94,234,212); ORANGE=(255,181,71); DARK=(11,15,20)
+cenas=[("burnout-01","Você posta,","aparece nos stories...",2.6),
+("impacto-espelho-01","...e sente que","nada muda?",2.6),
+("procrastinacao-01","Já comprou curso,","baixou modelo...",2.6),
+("burnout-03","...e ainda tem que","gravar e editar tudo.",2.8),
+("pensativa-alivio-00","Na Sinapse, o Reel","chega pronto.",2.6),
+("autocuidado-01","Com o seu nome.","Você aprova e posta.",2.8)]
+def run(c): subprocess.run(c,check=True)
+def cap(l1,l2,hl):
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); y=1180
+    for i,t in enumerate([l1,l2]):
+        tw=d.textlength(t,font=B); x=(W-tw)/2
+        d.rectangle((x-22,y-8,x+tw+22,y+84),fill=(0,0,0,235))
+        d.text((x,y),t,font=B,fill=(TEAL if (i==1 and hl==1) else ORANGE if (i==1 and hl==2) else (255,255,255)))
+        y+=100
+    t='Conteúdo criado com IA'; d.text(((W-d.textlength(t,font=S))/2,1840),t,font=ImageFont.truetype(G+'Poppins-Regular.ttf',22),fill=(255,255,255,160))
+    return im
+parts=[]
+for n,(c,l1,l2,dur) in enumerate(cenas):
+    cap(l1,l2,1 if n in (1,3) else 2 if n in (4,5) else 0).save(f'c{n}.png')
+    run(['ffmpeg','-y','-loglevel','error','-i',f'{E}/{c}.mp4','-i',f'c{n}.png','-filter_complex',
+      f'[0:v]setpts=1.15*PTS,scale=1080:1920,trim=0:{dur},setpts=PTS-STARTPTS[v];[v][1:v]overlay=0:0','-r',str(FPS),'-t',str(dur),
+      '-c:v','libx264','-crf','19','-pix_fmt','yuv420p','-an',f'p{n}.mp4']); parts.append(f'p{n}.mp4')
+im=Image.new('RGB',(W,H),DARK); d=ImageDraw.Draw(im)
+d.ellipse((440,300,462,322),fill=TEAL); d.text((476,296),'SINAPSE',font=ImageFont.truetype(G+'Poppins-Bold.ttf',28),fill=(255,255,255))
+for i,t in enumerate(['Reels para psicólogas,','sem você gravar.']):
+    d.text(((W-d.textlength(t,font=B))/2,760+i*90),t,font=B,fill=(255,255,255))
+for i,t in enumerate(['1 Reel pronto, com o seu nome,','de presente. Dentro das regras do CFP.']):
+    d.text(((W-d.textlength(t,font=S))/2,980+i*50),t,font=S,fill=(200,205,210))
+bt='Peça o seu grátis'; bw=d.textlength(bt,font=SB)
+d.rectangle(((W-bw)/2-40,1160,(W+bw)/2+40,1260),fill=ORANGE); d.text(((W-bw)/2-14,1180),bt,font=SB,fill=DARK); ax=(W+bw)/2+4; d.polygon([(ax,1200),(ax+26,1200),(ax+13,1222)],fill=DARK)
+im.save('final.png')
+run(['ffmpeg','-y','-loglevel','error','-loop','1','-i','final.png','-t','3.2','-r',str(FPS),'-c:v','libx264','-crf','19','-pix_fmt','yuv420p','p9.mp4']); parts.append('p9.mp4')
+open('l.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
+run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i','l.txt','-c','copy','base.mp4'])
+# trilha calma sintetizada (acordes suaves), custo zero
+run(['ffmpeg','-y','-loglevel','error','-f','lavfi','-i','sine=f=220:d=20','-f','lavfi','-i','sine=f=277.18:d=20','-f','lavfi','-i','sine=f=329.63:d=20','-f','lavfi','-i','sine=f=110:d=20',
+ '-filter_complex','[0][1][2][3]amix=inputs=4,tremolo=f=0.25:d=0.4,aecho=0.8:0.7:300:0.4,lowpass=f=1200,afade=t=in:d=1.5,afade=t=out:st=17:d=2.5,loudnorm=I=-20','-ar','48000','pad.wav'])
+run(['ffmpeg','-y','-loglevel','error','-i','base.mp4','-i','pad.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart','posto-e-nada-muda.mp4'])
