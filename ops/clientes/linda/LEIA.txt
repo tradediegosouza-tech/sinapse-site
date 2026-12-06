@@ -1,7 +1,0 @@
-Fonte da entrega da semana 2 do Plano Mensal da Linda Reis (29/11/2026): render.py monta a partir de roteiros.json (frases + cena do /estoque/),
-words.json (faster-whisper small), *.wav (voz Gemini Sulafat, atempo 1,10/1,14, pausas encurtadas) e fotos/ (logo, fotos do site dela, tela final aprovada 27/11).
-Para ajustar: edite roteiros.json ou words.json e rode `python3 render.py solidao familia` (precisa de ffmpeg, PIL, Poppins e do estoque do site).
-
-29/11 17h30: narração trocada pela VOZ DA PRÓPRIA LINDA (ElevenLabs, voice_id 5IMLLWtfFHPTg1CSqzEv, fluxo n8n An44Cr6ky4IKKBMF
-POST sinapse-voz-eleven {k, voice_id, texto}; tratamento: silenceremove 0,5 s + loudnorm -16 + 48 kHz). Áudios de voz da cliente
-NÃO ficam neste repositório público (só no workspace/ElevenLabs); para remontar, gere a voz de novo pelo fluxo a partir de roteiros.json.

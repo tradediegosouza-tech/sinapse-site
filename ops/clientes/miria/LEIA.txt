@@ -1,1 +1,0 @@
-Fonte do ajuste 29/11 (legenda amarela). render.py desenha faixa+legenda sobre os videos entregues em /v/pacote/. words.json = palavras com tempo (faster-whisper small). final.json = inicio da tela final.
