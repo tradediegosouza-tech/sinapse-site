@@ -191,7 +191,7 @@ document.getElementById('f').addEventListener('submit', function(e){
     body: JSON.stringify({nome: nome, profissao: prof, email: email, whatsapp: wa, instagram: insta, publico: pub, cores: cores, foto_logo: foto, temas: temas, tom: tom, obs: obs})
   }).then(function(r){ return r.json().catch(function(){ return {ok: r.ok}; }); }).then(function(j){
     if (!j || !j.ok) throw new Error((j && j.erro) || 'falhou');
-    try { fbq('trackCustom', 'TemasEnviados', {content_name:'Pacote 5 Reels', value:47, currency:'BRL'}); } catch(x){}
+    try { fbq('trackCustom', 'TemasEnviados', {content_name:'Pacote 5 Reels', value:67, currency:'BRL'}); } catch(x){}
     document.getElementById('link-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Oi! Sou ' + nome + ', mandei meus temas dos 5 Reels. Segue minha foto e minha logo:');
     document.getElementById('f').style.display = 'none';
     document.getElementById('ok').style.display = 'block';
