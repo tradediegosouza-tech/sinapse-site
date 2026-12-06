@@ -51,6 +51,9 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;borde
 .dica{margin-top:26px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:18px}
 .dica b{color:var(--ink)}
 footer{color:var(--muted);font-size:13px;margin-top:30px}
+#voz-box{display:none}.ler{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--soft);font-size:15px;margin:8px 0}
+.aut{display:flex;gap:10px;align-items:flex-start;font:400 14px var(--sans);color:var(--soft);margin-top:10px}.aut input{width:20px;height:20px;margin-top:2px;flex:0 0 20px}
+input[type=file]{width:100%;color:var(--soft);font:15px var(--sans)}
 </style>
 </head>
 <body>
@@ -127,6 +130,21 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
    <label for="obs">Algo que não pode faltar ou que quer evitar? (opcional)</label>
    <textarea id="obs" rows="3" placeholder="Ex.: falar de forma leve, sem termos técnicos"></textarea>
   </div>
+  <div id="voz-box">
+   <span class="lbl" id="voz-lbl">Voz dos vídeos</span>
+   <div class="chips" role="radiogroup" aria-labelledby="voz-lbl">
+    <label><input type="radio" name="voz" value="minha" checked><span>Com a minha voz</span></label>
+    <label><input type="radio" name="voz" value="profissional"><span>Com voz profissional</span></label>
+   </div>
+   <div id="voz-minha">
+    <span class="hint" style="margin-top:10px">Grave um áudio de cerca de 1 minuto num lugar silencioso, lendo o texto abaixo com calma, do seu jeito de falar. Pode ser pelo gravador do celular.</span>
+    <div class="ler">"Olá, eu sou [seu nome]. Trabalho cuidando de pessoas e sei como é difícil pedir ajuda. Muita gente carrega o peso sozinha, achando que precisa dar conta de tudo. Aqui, eu quero falar de um jeito simples sobre o que a gente sente: ansiedade, cansaço, relações, limites. Não existe resposta pronta, existe escuta. Se este conteúdo fizer sentido para você, guarde, envie para alguém e volte quando quiser. Cuidar de si também é um passo de coragem. Obrigada por estar aqui."</div>
+    <label for="audio" style="margin-top:6px">Envie o seu áudio (opcional agora)</label>
+    <input type="file" id="audio" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav">
+    <span class="hint">Até 8 MB. Se preferir, mande depois pelo WhatsApp no botão que aparece no final.</span>
+    <label class="aut"><input type="checkbox" id="autorizo"><span>Autorizo a Sinapse a criar uma cópia digital da minha voz a partir deste áudio, para usar <b style="color:var(--ink)">somente nos meus Reels</b>. A voz não é usada em nenhum outro conteúdo e é apagada quando eu pedir.</span></label>
+   </div>
+  </div>
   <p class="erro" id="erro" role="alert"></p>
   <button class="btn" type="submit" id="enviar">Enviar meus temas</button>
  </form>
@@ -156,6 +174,13 @@ TEMAS.forEach(function(t){
   box.appendChild(l);
 });
 function extras(){ return document.getElementById('outro').value.split(/\n|\|/).map(function(x){return x.trim();}).filter(Boolean); }
+// 06/12: bloco da voz só aparece com ?voz=1 (link da página nova). Até o 'ok página' do Diego, o formulário de sempre não muda.
+var COM_VOZ = false; try { COM_VOZ = new URLSearchParams(location.search).get('voz') === '1'; } catch(x){}
+if (COM_VOZ) document.getElementById('voz-box').style.display = 'block';
+function vozEscolhida(){ var r = document.querySelector('input[name=voz]:checked'); return COM_VOZ && r ? r.value : ''; }
+document.querySelectorAll('input[name=voz]').forEach(function(r){ r.addEventListener('change', function(){ document.getElementById('voz-minha').style.display = vozEscolhida() === 'minha' ? 'block' : 'none'; }); });
+var TXT_AUT = 'Autorizo a Sinapse a criar uma cópia digital da minha voz a partir deste áudio, para usar somente nos meus Reels. A voz não é usada em nenhum outro conteúdo e é apagada quando eu pedir.';
+function lerAudio(f){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1] || ''); }; r.onerror = function(){ no(new Error('não consegui ler o áudio')); }; r.readAsDataURL(f); }); }
 try { var pt = new URLSearchParams(location.search).get('t'); if (pt) document.getElementById('outro').value = pt.split('|').map(function(x){return x.trim();}).filter(Boolean).slice(0,5).join('\n'); } catch(x){}
 function marcados(){ return Array.prototype.map.call(box.querySelectorAll('input:checked'), function(i){return i.value;}); }
 box.addEventListener('change', function(e){
@@ -181,6 +206,9 @@ document.getElementById('f').addEventListener('submit', function(e){
   if (!insta) { erro.textContent = 'Falta o seu Instagram (ou escreva "não tenho").'; document.getElementById('insta').focus(); return; }
   if (!pub) { erro.textContent = 'Conte quem você mais atende.'; document.getElementById('pub').focus(); return; }
   if (temas.length !== 5) { erro.textContent = 'Escolha 5 temas (agora são ' + temas.length + ').'; return; }
+  var voz = vozEscolhida(), arq = document.getElementById('audio').files[0], autorizou = document.getElementById('autorizo').checked;
+  if (voz === 'minha' && !autorizou) { erro.textContent = 'Para usar a sua voz, marque a autorização (ou escolha voz profissional).'; document.getElementById('autorizo').focus(); return; }
+  if (voz === 'minha' && arq && arq.size > 8 * 1024 * 1024) { erro.textContent = 'O áudio passou de 8 MB. Grave um trecho de cerca de 1 minuto ou mande pelo WhatsApp.'; return; }
   erro.textContent = '';
   var tom = document.querySelector('input[name=tom]:checked').value;
   var obs = document.getElementById('obs').value.trim(), cores = document.getElementById('cores').value.trim(), foto = document.getElementById('foto').value.trim();
@@ -188,11 +216,24 @@ document.getElementById('f').addEventListener('submit', function(e){
   var b = document.getElementById('enviar'); b.disabled = true; b.textContent = 'Enviando…';
   fetch('https://n8n.produtodesaude.com.br/webhook/sinapse-pacote-temas', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({nome: nome, profissao: prof, email: email, whatsapp: wa, instagram: insta, publico: pub, cores: cores, foto_logo: foto, temas: temas, tom: tom, obs: obs})
+    body: JSON.stringify({nome: nome, profissao: prof, email: email, whatsapp: wa, instagram: insta, publico: pub, cores: cores, foto_logo: foto, temas: temas, tom: tom, obs: obs, voz: voz || undefined, voz_autorizada: voz === 'minha' ? autorizou : undefined})
   }).then(function(r){ return r.json().catch(function(){ return {ok: r.ok}; }); }).then(function(j){
     if (!j || !j.ok) throw new Error((j && j.erro) || 'falhou');
+    if (voz === 'minha' && arq && autorizou) {
+      b.textContent = 'Enviando seu áudio…';
+      return lerAudio(arq).then(function(b64){
+        return fetch('https://n8n.produtodesaude.com.br/webhook/sinapse-voz-receber', { method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({k: 'vr-4Tn8Ks', email: email, nome: nome, whatsapp: wa, autorizou: true, texto_autorizacao: TXT_AUT, audio: {b64: b64, mime: arq.type || 'audio/ogg', nome: arq.name}}) });
+      }).then(function(r){ j.audioOk = r.ok; return j; }).catch(function(){ j.audioOk = false; return j; });
+    }
+    return j;
+  }).then(function(j){
     try { fbq('trackCustom', 'TemasEnviados', {content_name:'Pacote 5 Reels', value:67, currency:'BRL'}); } catch(x){}
-    document.getElementById('link-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Oi! Sou ' + nome + ', mandei meus temas dos 5 Reels. Segue minha foto e minha logo:');
+    var faltaAudio = voz === 'minha' && !(arq && j.audioOk);
+    var txtWa = faltaAudio ? 'Oi! Sou ' + nome + ', mandei meus temas dos 5 Reels e escolhi a minha voz. Segue meu áudio de 1 minuto, minha foto e minha logo:' : 'Oi! Sou ' + nome + ', mandei meus temas dos 5 Reels. Segue minha foto e minha logo:';
+    document.getElementById('link-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txtWa);
+    if (faltaAudio) document.getElementById('link-wa').textContent = '🎙️ Enviar meu áudio, foto e logo no WhatsApp';
+    if (voz === 'minha' && arq && j.audioOk) document.querySelector('#ok p').insertAdjacentHTML('beforeend', ' <b style="color:var(--ink)">Seu áudio também chegou.</b> Você ouve a sua voz nos Reels antes de postar.');
     document.getElementById('f').style.display = 'none';
     document.getElementById('ok').style.display = 'block';
     document.getElementById('ok').scrollIntoView({behavior:'smooth', block:'center'});
