@@ -15,7 +15,7 @@ FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf'
 FONT_B = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 VINHO = (94, 29, 33, 255)
 CREME = (248, 242, 233, 255)
-FOTO = {'solidao': 'fotos/foto-estudio.jpg', 'familia': 'fotos/foto-lobby.jpg', 'promessas': 'fotos/foto-estudio.jpg', 'bastar': 'fotos/foto-lobby.jpg', 'saudade': 'fotos/foto-estudio.jpg', 'dizerno': 'fotos/foto-lobby.jpg', 'balanco': 'fotos/foto-estudio.jpg', 'sumir': 'fotos/foto-lobby.jpg'}
+FOTO = {'solidao': 'fotos/foto-estudio.jpg', 'familia': 'fotos/foto-lobby.jpg', 'promessas': 'fotos/foto-estudio.jpg', 'bastar': 'fotos/foto-lobby.jpg', 'saudade': 'fotos/foto-estudio.jpg', 'dizerno': 'fotos/foto-lobby.jpg', 'balanco': 'fotos/foto-estudio.jpg', 'sumir': 'fotos/foto-lobby.jpg', 'forte': 'fotos/foto-estudio.jpg'}
 
 def norm(w):
     w = unicodedata.normalize('NFD', w.lower()); w = ''.join(c for c in w if unicodedata.category(c) != 'Mn')

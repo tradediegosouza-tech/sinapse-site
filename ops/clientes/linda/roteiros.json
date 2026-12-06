@@ -252,5 +252,41 @@
    ]
   ],
   "tela_final": "fotos/tela-final-agendar.png"
+ },
+ "forte": {
+  "titulo": "Quem cuida de você quando cansa de ser forte",
+  "gancho": "Quem cuida de você quando você cansa de ser forte?",
+  "corte": "incomoda",
+  "frases": [
+   [
+    "Quem cuida de você quando você cansa de ser forte?",
+    "impacto-espelho-01"
+   ],
+   [
+    "Você segura a casa, o trabalho, a família, e quase nunca diz que precisa de alguém.",
+    "burnout-01"
+   ],
+   [
+    "Ser a forte pode virar um lugar conhecido. Às vezes, é ali que a gente aprendeu a ser amada.",
+    "narcisismo-01"
+   ],
+   [
+    "Um lugar fixo também pode virar uma prisão silenciosa.",
+    "impacto-choro-01"
+   ],
+   [
+    "E se, por um dia, você deixasse alguém cuidar de você?",
+    "autoestima-02"
+   ],
+   [
+    "Pedir cuidado não apaga a sua força. Mostra que você também precisa de espaço.",
+    "alivio-01"
+   ],
+   [
+    "Este tipo de coisa te incomoda? Procure uma boa escuta clínica.",
+    "FINAL"
+   ]
+  ],
+  "tela_final": "fotos/tela-final-escuta.png"
  }
 }
