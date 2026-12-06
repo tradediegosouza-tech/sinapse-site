@@ -142,7 +142,7 @@ input[type=file]{width:100%;color:var(--soft);font:15px var(--sans)}
     <label for="audio" style="margin-top:6px">Envie o seu áudio (opcional agora)</label>
     <input type="file" id="audio" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav">
     <span class="hint">Até 8 MB. Se preferir, mande depois pelo WhatsApp no botão que aparece no final.</span>
-    <label class="aut"><input type="checkbox" id="autorizo"><span>Autorizo a Sinapse a criar uma cópia digital da minha voz a partir deste áudio, para usar <b style="color:var(--ink)">somente nos meus Reels</b>. A voz não é usada em nenhum outro conteúdo e é apagada quando eu pedir.</span></label>
+    <label class="aut"><input type="checkbox" id="autorizo"><span>Autorizo a Sinapse a criar uma cópia digital da minha voz a partir deste áudio, usada <b style="color:var(--ink)">somente nos meus Reels</b>, em nenhum outro conteúdo. O áudio é processado pela <b style="color:var(--ink)">ElevenLabs</b> (fornecedora de voz, com servidores fora do Brasil). Quando eu pedir, a Sinapse apaga a cópia da minha voz na ElevenLabs e os arquivos que estiverem com a Sinapse; fica guardado só o registro desta autorização. A ElevenLabs pode manter cópias de segurança por um período, conforme a política dela.</span></label>
    </div>
   </div>
   <p class="erro" id="erro" role="alert"></p>
@@ -179,7 +179,7 @@ var COM_VOZ = false; try { COM_VOZ = new URLSearchParams(location.search).get('v
 if (COM_VOZ) document.getElementById('voz-box').style.display = 'block';
 function vozEscolhida(){ var r = document.querySelector('input[name=voz]:checked'); return COM_VOZ && r ? r.value : ''; }
 document.querySelectorAll('input[name=voz]').forEach(function(r){ r.addEventListener('change', function(){ document.getElementById('voz-minha').style.display = vozEscolhida() === 'minha' ? 'block' : 'none'; }); });
-var TXT_AUT = 'Autorizo a Sinapse a criar uma cópia digital da minha voz a partir deste áudio, para usar somente nos meus Reels. A voz não é usada em nenhum outro conteúdo e é apagada quando eu pedir.';
+var TXT_AUT = 'v2 06/12: Autorizo a Sinapse a criar uma cópia digital da minha voz a partir deste áudio, usada somente nos meus Reels, em nenhum outro conteúdo. O áudio é processado pela ElevenLabs (fornecedora de voz, com servidores fora do Brasil). Quando eu pedir, a Sinapse apaga a cópia da minha voz na ElevenLabs e os arquivos que estiverem com a Sinapse; fica guardado só o registro desta autorização. A ElevenLabs pode manter cópias de segurança por um período, conforme a política dela.';
 function lerAudio(f){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1] || ''); }; r.onerror = function(){ no(new Error('não consegui ler o áudio')); }; r.readAsDataURL(f); }); }
 try { var pt = new URLSearchParams(location.search).get('t'); if (pt) document.getElementById('outro').value = pt.split('|').map(function(x){return x.trim();}).filter(Boolean).slice(0,5).join('\n'); } catch(x){}
 function marcados(){ return Array.prototype.map.call(box.querySelectorAll('input:checked'), function(i){return i.value;}); }
