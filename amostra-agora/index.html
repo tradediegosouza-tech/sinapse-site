@@ -124,7 +124,23 @@ footer{max-width:620px;margin:0 auto;padding:0 16px 32px;font-size:12.5px;color:
 .aviso-trava{display:none;text-align:center;padding:14px;border:1px dashed var(--line2);border-radius:14px;color:var(--tx2);margin:0 0 14px;font-size:15px}
 .trava .aviso-trava{display:block}
 </style>
-</head>
+<style>/* 09/12: tela do pedido e do Reel pronto sem preço (preço só depois do sinal da lead) */
+section[data-etapa="6"] .oferta,section[data-etapa="7"] .oferta,section[data-etapa="7"] .previa,section[data-etapa="7"] #prontoTitulo,section[data-etapa="7"] .dica{display:none!important}
+.cartao{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:14px 16px;margin:14px 0}
+.cartao .topo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cartao .rot{font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.cartao .ok{display:inline-flex;align-items:center;gap:6px;background:rgba(94,234,212,.12);color:var(--ac);border:1px solid rgba(94,234,212,.35);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.cartao .ok i{width:8px;height:8px;border-radius:50%;background:var(--ac);display:inline-block}
+.cartao .lin{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.cartao .lin span:first-child{color:var(--tx3);min-width:64px}
+.cartao .lin span:last-child{color:var(--tx);font-weight:600}
+.falta{margin:0 0 12px;font-size:15px;color:var(--tx2)}.falta b{color:var(--tx)}
+.passos{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.passos li{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.passos .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ac);color:#06201c;font-weight:800;display:grid;place-items:center;font-size:14px}
+.passos p{margin:0;font-size:15px;color:var(--tx2)}.passos p b{color:var(--tx)}
+.palavra{display:inline-block;background:#0B0F14;border:1px dashed var(--ac);color:var(--ac);font:800 17px ui-monospace,monospace;letter-spacing:.18em;padding:2px 10px;border-radius:8px}
+</style></head>
 <body>
 <header class="top">
  <a class="logo" href="https://aisinapse.com.br/"><span class="dot"></span>SINAPSE</a>
@@ -242,8 +258,12 @@ footer{max-width:620px;margin:0 auto;padding:0 16px 32px;font-size:12.5px;color:
    <li class="agora"><b>Em produção</b><span>roteiro, voz e cenas no seu tema · os últimos ficaram prontos em menos de 2h30 (garantido em até 24 h)</span></li>
    <li><b>Pronto para você</b><span id="ondeChega">no seu Direct do Instagram e no e-mail</span></li>
   </ol>
-  <a class="btn" id="oiDm" target="_blank" rel="noopener" href="https://ig.me/m/ai.sinapse">💬 Mandar “oi” para a Lívia no Direct</a>
-  <p class="dica" id="porque" style="margin-top:10px;text-align:center">É por lá que o seu vídeo chega e a Lívia tira suas dúvidas. Um “oi” já basta.</p>
+  <div class="cartao"><div class="topo"><span class="rot">O seu pedido</span><span class="ok"><i></i>Em produção</span></div>
+   <div class="lin"><span>Formato</span><span>Reel vertical, pronto para postar, sem marca de prévia</span></div></div>
+  <p class="falta"><b>Falta 1 passo</b> para ele chegar até você, pelo Direct do Instagram:</p>
+  <ol class="passos"><li><span class="n">1</span><p>Toque no botão abaixo. O Instagram abre a conversa com a <b>@ai.sinapse</b>.</p></li><li><span class="n">2</span><p>Mande a palavra <span class="palavra">REEL</span> e o seu vídeo vem por lá.</p></li></ol>
+  <a class="btn" id="oiDm" target="_blank" rel="noopener" href="https://ig.me/m/ai.sinapse">Mandar REEL no Direct e receber meu vídeo</a>
+  <p class="dica" id="porque" style="margin-top:10px;text-align:center">É por lá que o seu vídeo chega. Uma cópia também vai para o seu e-mail.</p>
   <button type="button" class="btn sec" id="salvarLink" style="margin-top:6px;width:100%">Copiar meu link pessoal</button>
   <p class="dica" id="linkInfo" style="margin-top:10px;text-align:center">Quando o Reel ficar pronto, ele aparece nesse link. Pode fechar esta página tranquila.</p>
   <!-- 04/11 (Diego "ok oferta no site"): etapa 3 do funil, oferta do Pacote logo depois do pedido -->
@@ -265,7 +285,13 @@ footer{max-width:620px;margin:0 auto;padding:0 16px 32px;font-size:12.5px;color:
   <p class="eyebrow">Seu Reel está pronto</p>
   <h1 id="prontoTitulo">Aqui está o seu presente.</h1>
   <div class="previa"><video class="video" id="video" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video><span class="marca">Prévia · Sinapse</span></div>
-  <a class="btn" id="receber" target="_blank" rel="noopener" href="#">Receber meu Reel em alta pelo Direct</a>
+  <h1 class="pnomeh"><span id="pnome"></span>, o seu Reel já está feito.</h1>
+  <div class="cartao"><div class="topo"><span class="rot">O seu pedido</span><span class="ok"><i></i>Pronto</span></div>
+   <div class="lin"><span>Pedido</span><span id="resumo7"></span></div>
+   <div class="lin"><span>Formato</span><span>Reel vertical, pronto para postar, sem marca de prévia</span></div></div>
+  <p class="falta"><b>Falta 1 passo</b> para ele chegar até você, pelo Direct do Instagram:</p>
+  <ol class="passos"><li><span class="n">1</span><p>Toque no botão abaixo. O Instagram abre a conversa com a <b>@ai.sinapse</b>.</p></li><li><span class="n">2</span><p>Mande a palavra <span class="palavra">REEL</span> e o seu vídeo vem por lá.</p></li></ol>
+  <a class="btn" id="receber" target="_blank" rel="noopener" href="#">Mandar REEL no Direct e receber meu vídeo</a>
   <p class="dica" style="margin-top:10px;text-align:center">O arquivo pronto para postar, sem a marca de prévia, vai pelo Direct do Instagram.</p><!-- 26/10: antes "vai pelo WhatsApp" -->
   <div class="oferta">
    <p><b style="color:var(--tx)">Gostou?</b> A Sinapse pode fazer Reels assim para o seu perfil toda semana, no seu tema e no seu tom. Você só aprova e posta.</p>
@@ -562,5 +588,19 @@ footer{max-width:620px;margin:0 auto;padding:0 16px 32px;font-size:12.5px;color:
 </script>
 <script>/* Pixel do vídeo da Lívia (04/11): play, 25/50/75/95% e quanto viu ao começar o pedido */(function(){var v=document.querySelector('video.vsl');if(!v)return;var m={};function ev(n,p){try{fbq('trackCustom',n,p||{})}catch(e){}}v.addEventListener('play',function(){if(!m.p){m.p=1;ev('VSLPlay')}});v.addEventListener('timeupdate',function(){var d=v.duration;if(!d)return;var q=v.currentTime/d;[25,50,75,95].forEach(function(x){if(q>=x/100&&!m[x]){m[x]=1;ev('VSL'+x,{segundo:Math.round(v.currentTime)})}})});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.op');if(b&&!m.c){m.c=1;ev('VSLInicioPedido',{assistiu:m[95]?'fim':m[75]?'75':m[50]?'50':m[25]?'25':m.p?'play':'nao'})}},true);window.__vslMarcas=m;})();</script>
 <script>/* 04/11: clique na oferta do Pacote (etapas 3 e 4 do funil) */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-oferta]');if(a){try{fbq('trackCustom','CliqueOfertaPacote',{local:a.getAttribute('data-oferta'),value:67,currency:'BRL'})}catch(_){}}},true);</script><script>/* 06/12: leva a campanha do anúncio (utm_campaign) e a origem do anúncio para os links do Pacote, para a venda não perder a campanha */(function(){try{var qs=new URLSearchParams(location.search),c=qs.get('utm_campaign');if(!c)return;var o=(qs.get('origem')||'').slice(0,40);document.querySelectorAll('a[data-oferta]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.origin);u.searchParams.set('utm_campaign',c);u.searchParams.set('utm_source',qs.get('utm_source')||'meta');u.searchParams.set('utm_medium',qs.get('utm_medium')||'ads');if(o)u.searchParams.set('origem',(u.searchParams.get('origem')||'amostra')+'.'+o);a.setAttribute('href',u.pathname+u.search);});}catch(e){}})();</script>
+<script>/* 09/12: nome e tema na tela do Reel pronto + medir quem vê as telas 6 e 7 e quem clica no Direct da tela 7 */
+(function(){
+ function ev(n,p){try{fbq('trackCustom',n,p||{})}catch(e){}}
+ setInterval(function(){try{
+  var r=document.getElementById('resumoPedido'),t=document.getElementById('resumo7'),n=document.getElementById('pnome'),nm=document.getElementById('nome');
+  if(r&&t&&r.innerHTML){var s=r.innerHTML.split('<br>')[0].replace(/^Tema: /,'Reel sobre ');if(t.innerHTML!==s)t.innerHTML=s;}
+  if(n&&nm&&nm.value){var f=nm.value.trim().split(' ')[0];if(n.textContent!==f)n.textContent=f;}
+ }catch(e){}},500);
+ var vistos={};
+ try{[['6','VerPedido'],['7','VerResultado']].forEach(function(x){var s=document.querySelector('section[data-etapa="'+x[0]+'"]');if(!s)return;
+  new MutationObserver(function(){if(s.classList.contains('on')&&!vistos[x[0]]){vistos[x[0]]=1;ev(x[1]);}}).observe(s,{attributes:true,attributeFilter:['class']});});}catch(e){}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#receber');if(b)ev('CliqueDirectResultado');},true);
+})();
+</script>
 </body>
 </html>
