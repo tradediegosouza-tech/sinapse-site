@@ -287,7 +287,7 @@ section[data-etapa="6"] .oferta,section[data-etapa="7"] .oferta,section[data-eta
   <div class="previa"><video class="video" id="video" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline preload="metadata"></video><span class="marca">Prévia · Sinapse</span></div>
   <h1 class="pnomeh"><span id="pnome"></span>, o seu Reel já está feito.</h1>
   <div class="cartao"><div class="topo"><span class="rot">O seu pedido</span><span class="ok"><i></i>Pronto</span></div>
-   <div class="lin"><span>Pedido</span><span id="resumo7"></span></div>
+   <div class="lin" id="linPedido7" style="display:none"><span>Pedido</span><span id="resumo7"></span></div>
    <div class="lin"><span>Formato</span><span>Reel vertical, pronto para postar, sem marca de prévia</span></div></div>
   <p class="falta"><b>Falta 1 passo</b> para ele chegar até você, pelo Direct do Instagram:</p>
   <ol class="passos"><li><span class="n">1</span><p>Toque no botão abaixo. O Instagram abre a conversa com a <b>@ai.sinapse</b>.</p></li><li><span class="n">2</span><p>Mande a palavra <span class="palavra">REEL</span> e o seu vídeo vem por lá.</p></li></ol>
@@ -593,8 +593,8 @@ section[data-etapa="6"] .oferta,section[data-etapa="7"] .oferta,section[data-eta
  function ev(n,p){try{fbq('trackCustom',n,p||{})}catch(e){}}
  setInterval(function(){try{
   var r=document.getElementById('resumoPedido'),t=document.getElementById('resumo7'),n=document.getElementById('pnome'),nm=document.getElementById('nome');
-  if(r&&t&&r.innerHTML){var s=r.innerHTML.split('<br>')[0].replace(/^Tema: /,'Reel sobre ');if(t.innerHTML!==s)t.innerHTML=s;}
-  if(n&&nm&&nm.value){var f=nm.value.trim().split(' ')[0];if(n.textContent!==f)n.textContent=f;}
+  if(r&&t&&r.innerHTML){var s=r.innerHTML.split('<br>')[0].replace(/^Tema: /,'Reel sobre ');if(t.innerHTML!==s)t.innerHTML=s;var lp=document.getElementById('linPedido7');if(lp)lp.style.display=t.textContent.trim()?'flex':'none';}
+  if(n&&nm&&nm.value){var f=nm.value.trim().split(' ')[0];f=f.charAt(0).toUpperCase()+f.slice(1);if(n.textContent!==f)n.textContent=f;}
  }catch(e){}},500);
  var vistos={};
  try{[['6','VerPedido'],['7','VerResultado']].forEach(function(x){var s=document.querySelector('section[data-etapa="'+x[0]+'"]');if(!s)return;
