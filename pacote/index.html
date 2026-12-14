@@ -124,7 +124,7 @@ footer a{color:var(--muted)}
    <div class="preco-box">
     <div class="preco"><strong>a partir de R$ 67</strong><span>Pix ou cartão</span></div>
     <a class="btn cta" href="#oferta" data-cta="hero">Ver os 3 planos</a>
-    <a class="gratis" data-amostra="hero" href="/amostra/?origem=pacote">Ainda em dúvida? Veja grátis um Reel com o seu nome primeiro →</a><!-- 26/10: ponte para a amostra (49% vira lead) -->
+    <a class="gratis" data-amostra="hero" href="/amostra-agora/?origem=pacote">Ainda em dúvida? Veja grátis um Reel com o seu nome primeiro →</a><!-- 26/10: ponte para a amostra (49% vira lead) -->
     <ul class="mini"><li>Garantia de 7 dias</li><li>Mensal sem fidelidade</li><li>Você aprova antes de postar</li></ul>
    </div>
   </div>
@@ -215,7 +215,7 @@ footer a{color:var(--muted)}
    <p class="nota">Sua voz só é usada com a sua autorização</p>
   </div>
  </div>
- <a class="gratis" data-amostra="oferta" href="/amostra/?origem=pacote" style="margin-top:18px">Prefere ver antes? Receba grátis 1 Reel com o seu nome em até 24 h →</a>
+ <a class="gratis" data-amostra="oferta" href="/amostra-agora/?origem=pacote" style="margin-top:18px">Prefere ver antes? Receba grátis 1 Reel com o seu nome em até 24 h →</a>
  <p style="margin:6px 0 0;color:var(--soft);font-size:15px;text-align:center">Pagamento seguro pela Cakto, no Pix ou cartão. <b style="color:var(--ink)">Depois de pagar,</b> <a href="/pacote/comecar/" style="color:var(--acc);font-weight:600">toque aqui para escolher seus temas →</a></p>
 </div></section>
 
@@ -248,7 +248,7 @@ var PLANOS = {
 var WA = '5511971125781';
 (function(){
   var q = new URLSearchParams(location.search), origem = q.get('origem') || 'direto';
-  document.querySelectorAll('[data-amostra]').forEach(function(a){a.href='/amostra/?origem=pacote-'+encodeURIComponent(origem)+'-'+a.getAttribute('data-amostra');a.addEventListener('click',function(){try{fbq('trackCustom','IrParaAmostra',{origem:origem});}catch(e){}});});
+  document.querySelectorAll('[data-amostra]').forEach(function(a){a.href='/amostra-agora/?origem=pacote-'+encodeURIComponent(origem)+'-'+a.getAttribute('data-amostra');a.addEventListener('click',function(){try{fbq('trackCustom','IrParaAmostra',{origem:origem});}catch(e){}});});
   document.querySelectorAll('[data-plano]').forEach(function(btn){
     var p = PLANOS[btn.getAttribute('data-plano')], destino;
     if (p.url) {
