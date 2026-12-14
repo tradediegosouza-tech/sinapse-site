@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>5 Reels prontos com o seu nome | Sinapse</title>
-<meta name="description" content="5 Reels em vídeo, prontos para postar, com o seu nome e CRP. Você escolhe os temas e recebe em até 48 h no Direct e no e-mail. R$ 67, pagamento único.">
+<title>Reels prontos com o seu nome | Sinapse</title>
+<meta name="description" content="Reels em vídeo prontos para postar, com o seu nome, CRP e a sua voz. Escolha o ritmo: 5 Reels por R$ 67, 20 por mês por R$ 197 ou um por dia na Sinapse Completa.">
 <meta property="og:title" content="5 Reels prontos com o seu nome e CRP · R$ 67">
 <meta property="og:description" content="Não é modelo para editar. É o vídeo pronto. Você escolhe 5 temas e recebe em até 48 h.">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 (function(){var u={};try{var k='sx_id',x=localStorage.getItem(k);if(!x){x='sx'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);localStorage.setItem(k,x);}u.external_id=x;['em','ph','fn'].forEach(function(c){var v=localStorage.getItem('sx_'+c);if(/^[a-f0-9]{64}$/.test(v||''))u[c]=v;});}catch(e){}window.sinapseUD=u;})();fbq('init','1715800203298037',window.sinapseUD);fbq('track','PageView');
 var idVisita='vc-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
-fbq('track','ViewContent',{content_name:'Pacote 5 Reels',value:67,currency:'BRL'},{eventID:idVisita});
+fbq('track','ViewContent',{content_name:'Planos Sinapse',value:67,currency:'BRL'},{eventID:idVisita});
 </script>
 <script src="/capi.js"></script>
 <script>setTimeout(function(){try{sinapseCapi('ViewContent',idVisita,{content_name:'Pacote 5 Reels',value:67});}catch(_){}},1500);</script>
@@ -88,6 +88,22 @@ details p{color:var(--soft);margin:8px 0 0;font-size:16px}
 .fund{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
 .fund .av{flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:#1C2C2A;object-fit:cover;border:2px solid var(--acc)}
 .fund p{margin:0;color:var(--soft);font-size:15px}
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px;align-items:stretch}
+.plano{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.plano.rec{background:linear-gradient(160deg,#123A35,#0F1C24);border:2px solid var(--acc);position:relative}
+.selo{position:absolute;top:-14px;left:20px;background:var(--acc);color:var(--acc-ink);font:700 13px var(--display);padding:5px 12px;border-radius:999px}
+.plano h3{font-size:22px}
+.plano .para{color:var(--soft);font-size:15px;margin:0}
+.plano .preco strong{font-size:36px}
+.plano .un{color:var(--acc);font-size:14px;font-weight:600;margin:-6px 0 0}
+.plano ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;color:var(--soft);font-size:15px;flex:1}
+.plano ul li::before{content:"✓ ";color:var(--acc);font-weight:700}
+.plano .btn{font-size:17px}
+.plano .btn.out{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.plano .breve{margin:0;padding:10px 12px;border:1px dashed var(--acc);border-radius:12px;color:var(--soft);font-size:14px}
+.plano .breve b{color:var(--acc)}
+.plano .nota{margin:0;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:900px){.planos{grid-template-columns:1fr}.plano.rec{order:-1}}
 footer{color:var(--muted);font-size:13px;padding:28px 0 120px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(11,15,20,.96);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:none}
@@ -97,24 +113,24 @@ footer a{color:var(--muted)}
 </head>
 <body>
 <div class="w">
- <header class="nav"><span class="logo">Sin<b>a</b>pse</span><a href="#oferta" style="color:var(--acc);font-weight:600;text-decoration:none">R$ 67 →</a></header>
+ <header class="nav"><span class="logo">Sin<b>a</b>pse</span><a href="#oferta" style="color:var(--acc);font-weight:600;text-decoration:none">Ver planos →</a></header>
 
  <div class="hero">
   <div>
    <span class="eb">Para psicólogas e psicólogos</span>
-   <h1>5 Reels prontos com o seu nome. <em>Você só posta.</em></h1>
-   <p style="margin:8px 0 0;font-weight:600">A gente faz para você. Pagamento único, sem assinatura.</p>
-   <p class="sub">Não é modelo para editar no Canva. É o vídeo pronto: roteiro, narração, legenda e a sua assinatura com nome e CRP. Você escolhe os temas e recebe em até 48 h no Direct do Instagram e no e-mail.</p>
+   <h1>Reels prontos com o seu nome e a sua voz. <em>Você só aprova e posta.</em></h1>
+   <p style="margin:8px 0 0;font-weight:600">A gente faz para você, no ritmo que cabe na sua agenda.</p>
+   <p class="sub">Não é modelo para editar no Canva. É o vídeo pronto: roteiro, narração, legenda e a sua assinatura com nome e CRP. Nos planos mensais, a narração é feita com a sua própria voz, para quem te segue sentir que é você falando. No Pacote de entrada, a narração é da Sinapse.</p>
    <div class="preco-box">
-    <div class="preco"><strong>R$ 67</strong><span>pagamento único · Pix ou cartão</span></div>
-    <a class="btn cta" href="#oferta" data-cta="hero">Quero meus 5 Reels</a>
+    <div class="preco"><strong>a partir de R$ 67</strong><span>Pix ou cartão</span></div>
+    <a class="btn cta" href="#oferta" data-cta="hero">Ver os 3 planos</a>
     <a class="gratis" data-amostra="hero" href="/amostra/?origem=pacote">Ainda em dúvida? Veja grátis um Reel com o seu nome primeiro →</a><!-- 26/10: ponte para a amostra (49% vira lead) -->
-    <ul class="mini"><li>Entrega em até 48 h</li><li>Garantia de 7 dias</li><li>Sem mensalidade</li><li>+ Bônus: mini-aula</li></ul>
+    <ul class="mini"><li>Garantia de 7 dias</li><li>Mensal sem fidelidade</li><li>Você aprova antes de postar</li></ul>
    </div>
   </div>
   <div class="vids" aria-label="Reels de exemplo feitos pela Sinapse">
-   <figure class="rv"><video muted loop playsinline preload="none" poster="../reel-176.jpg" data-previa="../reel-176-previa.mp4" data-full="../reel-176.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Ansiedade antecipatória</figcaption></figure>
-   <figure class="rv"><video muted loop playsinline preload="none" poster="../reel-170.jpg" data-previa="../reel-170-previa.mp4" data-full="../reel-170.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Checar o celular</figcaption></figure>
+   <figure class="rv"><video muted loop playsinline preload="none" poster="/reel-176.jpg" data-previa="/reel-176-previa.mp4" data-full="/reel-176.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Ansiedade antecipatória</figcaption></figure>
+   <figure class="rv"><video muted loop playsinline preload="none" poster="/reel-170.jpg" data-previa="/reel-170-previa.mp4" data-full="/reel-170.mp4"></video><span class="som">🔊 Toque para ouvir</span><figcaption>Checar o celular</figcaption></figure>
   </div>
  </div>
 </div>
@@ -135,82 +151,120 @@ footer a{color:var(--muted)}
  <span class="eb">Como funciona</span>
  <h2>Três passos, e o último é só postar.</h2>
  <ol class="passos">
-  <li><b>Garanta o pacote</b><p>Pix ou cartão. Leva 1 minuto.</p></li>
-  <li><b>Escolha 5 temas</b><p>Logo após pagar, você marca os temas e o tom numa página simples (1 minuto). Chega direto para a nossa equipe.</p></li>
-  <li><b>Receba e poste</b><p>Em até 48 h, os 5 Reels chegam prontos, com seu nome e CRP.</p></li>
+  <li><b>Escolha o seu plano</b><p>Pix ou cartão. Leva 1 minuto.</p></li>
+  <li><b>Conte seus temas</b><p>Logo após pagar, você marca os temas e o tom numa página simples (1 minuto). Chega direto para a nossa equipe.</p></li>
+  <li><b>Aprove e poste</b><p>Os Reels chegam prontos, com seu nome e CRP. Você aprova e posta.</p></li>
  </ol>
  <ul class="temas" aria-label="Exemplos de temas"><li>Ansiedade</li><li>Apego ansioso</li><li>Autoestima</li><li>TDAH</li><li>Burnout</li><li>Luto</li><li>Relacionamentos</li><li>Autossabotagem</li></ul>
  <div class="etica"><b>Pensado nas regras de publicidade do CFP.</b> Conteúdo educativo, sem promessa de cura ou resultado, sem diagnóstico e sem depoimento de paciente. Se algo não ficar do seu jeito, ajustamos.</div>
 </div></section>
 
 <section id="oferta"><div class="w">
- <div class="oferta">
-  <span class="eb" style="margin:0">Pacote de entrada</span>
-  <h2>5 Reels prontos com o seu nome e CRP</h2>
-  <div class="preco"><strong>R$ 67</strong><span>pagamento único</span></div>
-  <ul>
-   <li>5 Reels em vídeo, temas escolhidos por você</li>
-   <li>Roteiro, narração, legenda e música</li>
-   <li>Sua assinatura: nome, profissão e CRP</li>
-   <li>Entrega em até 48 h no Direct do Instagram e no e-mail</li>
-   <li>1 ajuste por vídeo, se precisar</li>
-   <li><b>Bônus:</b> mini-aula em 3 vídeos (como postar, regras do CFP e próximos passos)</li>
-  </ul>
-  <a class="btn cta" id="pagar" href="#" data-cta="oferta">Garantir meus 5 Reels por R$ 67</a>
-  <a class="gratis" data-amostra="oferta" href="/amostra/?origem=pacote">Prefere ver antes? Receba grátis 1 Reel com o seu nome em até 24 h →</a>
-  <p style="margin:0;color:var(--soft);font-size:15px">Pagamento seguro pela Cakto, no Pix ou cartão. <b style="color:var(--ink)">Depois de pagar,</b> <a href="/pacote/comecar/" style="color:var(--acc);font-weight:600">toque aqui para escolher seus 5 temas →</a></p>
-  <div class="garantia"><span aria-hidden="true">🛡️</span><div><b style="color:var(--ink)">Garantia de 7 dias.</b> Não gostou dos Reels? Devolvemos 100% do valor.</div></div>
+ <span class="eb">Planos</span>
+ <h2>Escolha o ritmo do seu Instagram.</h2>
+ <div class="planos">
+  <div class="plano">
+   <h3>Pacote 5 Reels</h3>
+   <p class="para">Para experimentar.</p>
+   <div class="preco"><strong>R$ 67</strong><span>uma vez</span></div>
+   <p class="un">R$ 13,40 por Reel</p>
+   <ul>
+    <li>5 Reels, temas escolhidos por você</li>
+    <li>Roteiro, narração, legenda e música</li>
+    <li>Seu nome, profissão, CRP e foto</li>
+    <li>Entrega em até 48 h no Direct e no e-mail</li>
+    <li>1 ajuste por vídeo</li>
+    <li>Bônus: mini-aula em 3 vídeos</li>
+   </ul>
+   <a class="btn out" data-plano="pacote" href="#" data-cta="pacote">Começar com 5 Reels</a>
+   <p class="nota">Garantia de 7 dias</p>
+  </div>
+  <div class="plano rec">
+   <span class="selo">Recomendado</span>
+   <h3>Mensal</h3>
+   <p class="para">Para ter presença toda semana.</p>
+   <div class="preco"><strong>R$ 197</strong><span>por mês</span></div>
+   <p class="un">20 Reels por mês · R$ 9,85 por Reel</p>
+   <ul>
+    <li>5 Reels por semana, prontos para postar</li>
+    <li>Narração com a sua própria voz</li>
+    <li>Temas que você escolhe ou pelo que o seu público pergunta</li>
+    <li>Seu nome, profissão, CRP e foto</li>
+    <li>Legenda pronta para copiar</li>
+    <li>Você aprova antes, com 1 ajuste por Reel</li>
+    <li>Mês a mês, sem fidelidade</li>
+   </ul>
+   <a class="btn cta" data-plano="mensal" href="#" data-cta="mensal">Quero o Mensal</a>
+   <p class="nota">Garantia de 7 dias no 1º mês</p>
+  </div>
+  <div class="plano">
+   <h3>Sinapse Completa</h3>
+   <p class="para">Para ter tudo feito, com a sua voz.</p>
+   <div class="preco"><strong>R$ 997</strong><span>por mês</span></div>
+   <p class="un">1 Reel por dia, 30 por mês</p>
+   <ul>
+    <li>1 Reel por dia com a sua voz</li>
+    <li><b style="color:var(--ink)">Seu avatar:</b> o seu rosto falando em até 8 Reels por mês</li>
+    <li>Plano de temas da semana pelo que o seu público pergunta</li>
+    <li>Tudo o que vem no Mensal</li>
+    <li>Comece com um sinal de R$ 97 e receba os 7 primeiros Reels antes da mensalidade</li>
+    <li>Gostou? O sinal é descontado do 1º mês. Não gostou? Fica com os 7 e não paga mais nada</li>
+    <li>Mês a mês, sem fidelidade</li>
+   </ul>
+   <a class="btn out" data-plano="completa" href="#" data-cta="completa">Receber os 7 primeiros</a>
+   <p class="nota">Sua voz só é usada com a sua autorização</p>
+  </div>
  </div>
+ <a class="gratis" data-amostra="oferta" href="/amostra/?origem=pacote" style="margin-top:18px">Prefere ver antes? Receba grátis 1 Reel com o seu nome em até 24 h →</a>
+ <p style="margin:6px 0 0;color:var(--soft);font-size:15px;text-align:center">Pagamento seguro pela Cakto, no Pix ou cartão. <b style="color:var(--ink)">Depois de pagar,</b> <a href="/pacote/comecar/" style="color:var(--acc);font-weight:600">toque aqui para escolher seus temas →</a></p>
 </div></section>
 
 <section><div class="w" style="max-width:760px">
  <span class="eb">Dúvidas</span>
  <h2>Perguntas frequentes</h2>
- <details><summary>Preciso aparecer ou gravar?</summary><p>Não. O Reel usa cenas, narração e legenda. Você não aparece.</p></details>
- <details><summary>É mensalidade?</summary><p>Não. R$ 67 uma vez só, pelos 5 Reels. Se depois quiser Reels toda semana, tem os planos mensais, mas não é obrigatório.</p></details>
+ <details><summary>Preciso aparecer ou gravar?</summary><p>Não. O Reel usa cenas, narração e legenda. Nos planos mensais, você grava só um áudio curto uma vez para a sua voz. Não precisa aparecer.</p></details>
+ <details><summary>Qual plano escolher?</summary><p>Quer só experimentar: Pacote. Quer aparecer toda semana sem pensar nisso: Mensal. Quer um Reel por dia e tudo o que a Sinapse faz: Sinapse Completa.</p></details>
+ <details><summary>Tem fidelidade?</summary><p>Não. O Pacote é pago uma vez. O Mensal e a Completa são mês a mês: você cancela quando quiser, avisando com 30 dias.</p></details>
+ <details><summary>Como funciona o avatar na Completa?</summary><p>Você grava uma vez um vídeo curto falando para a câmera e uma autorização. A partir dele, criamos o seu avatar e ele aparece falando em até 8 Reels por mês. Ele é usado só nos seus Reels.</p></details>
+ <details><summary>Como funciona a minha voz?</summary><p>Você grava um áudio curto e assina uma autorização. A sua voz é usada só nos seus Reels e você pode pedir para parar a qualquer momento.</p></details>
  <details><summary>O pagamento sai em nome de quem?</summary><p>O pagamento é feito pela Cakto, plataforma de pagamentos, com o nome "Sinapse" na tela de pagamento. Logo depois de pagar, você recebe por e-mail o link para escolher os seus 5 temas. Se tiver qualquer dúvida antes de pagar, chame no Direct do Instagram (@ai.sinapse).</p></details>
- <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia: devolvemos o valor inteiro.</p></details>
+ <details><summary>E se eu não gostar?</summary><p>No Pacote e no 1º mês do Mensal, você tem 7 dias de garantia e devolvemos o valor inteiro. Na Completa, você paga só um sinal de R$ 97 e vê os 7 primeiros Reels antes da mensalidade. Se não gostar, fica com os 7 e não paga mais nada.</p></details>
  <details><summary>Segue as regras do CFP?</summary><p>É conteúdo educativo, sem promessa e sem diagnóstico. A decisão final de postar é sua.</p></details>
- <div class="fund"><img class="av" src="/img/diego.jpg" alt="Diego Mendes, fundador da Sinapse" width="64" height="64" loading="lazy"><p><b style="color:var(--ink)">Diego Mendes, fundador da Sinapse.</b> Eu acompanho cada pacote e respondo pessoalmente no Direct da @ai.sinapse.</p></div>
+ <div class="fund"><img class="av" src="/img/diego.jpg" alt="Diego Mendes, fundador da Sinapse" width="64" height="64" loading="lazy"><p><b style="color:var(--ink)">Diego Mendes, fundador da Sinapse.</b> Eu acompanho cada cliente e respondo pessoalmente no Direct da @ai.sinapse.</p></div>
 </div></section>
 
 <div class="w"><footer>© 2026 Sinapse · Conteúdo educativo feito com IA, revisado antes da entrega. Nunca promete cura ou resultado. · <a href="https://n8n.produtodesaude.com.br/webhook/sinapse-privacidade" target="_blank" rel="noopener">Política de Privacidade</a></footer></div>
 
-<div class="barra"><a class="btn cta" href="#oferta" data-cta="barra">Quero meus 5 Reels · R$ 67</a></div>
+<div class="barra"><a class="btn cta" href="#oferta" data-cta="barra">Ver os 3 planos · a partir de R$ 67</a></div>
 
 <script>
 // CONFIG: checkout da Cakto (24/10). A Cakto dispara InitiateCheckout e Purchase pelo pixel + API de Conversões.
-var PAY_URL = 'https://pay.cakto.com.br/nfuxgwo_1238991';
+// 13/12: 3 planos. Link do Mensal e da Completa entram depois do OK do Diego.
+var PLANOS = {
+  pacote:   {url:'https://pay.cakto.com.br/nfuxgwo_1238991', nome:'Pacote 5 Reels', valor:67},
+  mensal:   {url:'', nome:'Mensal 20 Reels', valor:197},
+  completa: {url:'', nome:'Sinapse Completa', valor:997}
+};
 var WA = '5511971125781';
 (function(){
   var q = new URLSearchParams(location.search), origem = q.get('origem') || 'direto';
   document.querySelectorAll('[data-amostra]').forEach(function(a){a.href='/amostra/?origem=pacote-'+encodeURIComponent(origem)+'-'+a.getAttribute('data-amostra');a.addEventListener('click',function(){try{fbq('trackCustom','IrParaAmostra',{origem:origem});}catch(e){}});});
-  var msg = 'Oi! Quero o pacote de 5 Reels prontos com meu nome e CRP (R$ 67). Origem: ' + origem;
-  var destino;
-  if (PAY_URL) {
-    var u = new URL(PAY_URL);
-    u.searchParams.set('utm_source', q.get('utm_source') || (origem === 'direto' || origem.indexOf('site') === 0 ? 'site' : 'meta'));
-    u.searchParams.set('utm_medium', q.get('utm_medium') || 'ads');
-    u.searchParams.set('utm_campaign', q.get('utm_campaign') || 'pacote47');
-    u.searchParams.set('utm_content', origem);
-    u.searchParams.set('sck', origem);
-    if (q.get('fbclid')) u.searchParams.set('fbclid', q.get('fbclid'));
-    destino = u.toString();
-  } else {
-    destino = 'https://ig.me/m/ai.sinapse';
-  }
-  var pagar = document.getElementById('pagar');
-  pagar.href = destino;
-  // 16/11: quem vem do Direct (origem dm-*) ja decidiu comprar; os botoes do topo, do hero e da barra levam direto ao checkout (sem rolar 7 telas).
-  if (origem.indexOf('dm') === 0) {
-    document.querySelectorAll('header.nav a[href="#oferta"], a.cta[href="#oferta"]').forEach(function(a){
-      a.href = destino;
-      a.addEventListener('click', function(){ try { fbq('trackCustom', 'CliqueComprar', {content_name:'Pacote 5 Reels', value:67, currency:'BRL', origem:origem, botao:'direto'}); } catch(e){} });
-    });
-  }
-  pagar.addEventListener('click', function(){
-    // evento próprio: o InitiateCheckout oficial vem da Cakto (evita contar em dobro)
-    try { fbq('trackCustom', 'CliqueComprar', {content_name:'Pacote 5 Reels', value:67, currency:'BRL', origem:origem}); } catch(e){}
+  document.querySelectorAll('[data-plano]').forEach(function(btn){
+    var p = PLANOS[btn.getAttribute('data-plano')], destino;
+    if (p.url) {
+      var u = new URL(p.url);
+      u.searchParams.set('utm_source', q.get('utm_source') || (origem === 'direto' || origem.indexOf('site') === 0 ? 'site' : 'meta'));
+      u.searchParams.set('utm_medium', q.get('utm_medium') || 'ads');
+      u.searchParams.set('utm_campaign', q.get('utm_campaign') || 'planos3');
+      u.searchParams.set('utm_content', origem);
+      u.searchParams.set('sck', origem);
+      if (q.get('fbclid')) u.searchParams.set('fbclid', q.get('fbclid'));
+      destino = u.toString();
+    } else {
+      destino = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Oi! Quero o plano ' + p.nome + '. Origem: ' + origem);
+    }
+    btn.href = destino;
+    btn.addEventListener('click', function(){ try { fbq('trackCustom', 'CliqueComprar', {content_name:p.nome, value:p.valor, currency:'BRL', origem:origem}); } catch(e){} });
   });
 })();
 </script>
