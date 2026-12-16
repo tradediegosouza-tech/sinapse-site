@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seu Reel | Sinapse</title>
-<meta name="description" content="Seu Reel de amostra ficou pronto. Assista e receba no Instagram.">
+<meta name="description" content="Seu Reel ficou pronto. Assista e salve no seu celular.">
 <meta property="og:title" content="Seu Reel ficou pronto 🎬">
-<meta property="og:description" content="Assista aqui e receba no seu Instagram.">
+<meta property="og:description" content="Assista e salve no seu celular.">
 <meta name="theme-color" content="#0B0F14">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%235EEAD4'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%230B0F14'/%3E%3C/svg%3E">
@@ -33,6 +33,14 @@ main{max-width:560px;margin:0 auto;padding:22px 16px 48px}
 h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;line-height:1.2;letter-spacing:-.015em}
 .sub{margin:0 0 20px;color:var(--tx2)}
 .ig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:0 20px;border-radius:999px;text-decoration:none;color:#fff;font:600 17px 'IBM Plex Sans',sans-serif;background:linear-gradient(90deg,#f58529,#dd2a7b 45%,#8134af 80%,#515bd4);box-shadow:0 8px 24px rgba(221,42,123,.25)}
+.salvar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;color:#0B0F14;font:700 17px 'IBM Plex Sans',sans-serif;background:var(--ac);box-shadow:0 8px 24px rgba(94,234,212,.22)}
+.salvar:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.zap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:12px;padding:0 20px;border-radius:999px;text-decoration:none;color:var(--tx);font:600 16px 'IBM Plex Sans',sans-serif;background:transparent;border:1px solid var(--line2)}
+.zap:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.ig2{display:block;margin-top:14px;text-align:center;font-size:15px;color:var(--tx2)}
+.ig2 a{color:var(--tx);font-weight:600}
+.marca{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-align:center;font-size:15px;color:var(--tx2)}
+.marca b{color:var(--ac)}
 .ig:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .ig.clicou{opacity:.8}
 .nota{margin:10px 0 0;text-align:center;font-size:14px;color:var(--tx3)}
@@ -61,9 +69,9 @@ h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;l
 <header class="top"><a class="logo" href="https://aisinapse.com.br/"><span class="dot"></span>SINAPSE</a></header>
 
 <main>
-  <p class="eyebrow">Seu Reel de amostra</p>
+  <p class="eyebrow">Seu Reel</p>
   <h1>Seu Reel ficou pronto 🎬</h1>
-  <p class="sub">Assista aqui. Depois, toque no botão e, no Instagram, em <b>Enviar</b>: o vídeo chega no seu Direct.</p>
+  <p class="sub">Toque para assistir. Gostou? <b>Salve no celular</b> e poste no seu perfil.</p>
 
   <div class="video" id="caixaVideo">
     <button class="play" id="play" type="button" aria-label="Assistir o seu Reel" hidden><span class="tri"></span><span class="lbl">Toque para assistir</span></button>
@@ -71,8 +79,11 @@ h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;l
   </div>
 
   <div id="blocoIg" hidden>
-  <a class="ig" id="botaoIg" href="https://ig.me/m/ai.sinapse" rel="noopener">📲 Receber meu Reel no Instagram</a>
-  <p class="nota">Abre o Direct da <b>@ai.sinapse</b>. Lá, <b>toque em Enviar</b> e o seu Reel chega na hora.</p>
+  <button class="salvar" id="botaoSalvar" type="button">⬇️ Salvar meu Reel no celular</button>
+  <p class="nota" id="dicaSalvar">Toque e escolha <b>Salvar vídeo</b>. Se não abrir, segure o vídeo acima e toque em <b>Baixar</b>.</p>
+  <a class="zap" id="botaoZap" href="https://wa.me/5511971125781" rel="noopener">💬 Falar com a Sinapse no WhatsApp</a>
+  <p class="ig2">Prefere receber no Instagram? <a class="ig-link" id="botaoIg" href="https://ig.me/m/ai.sinapse" rel="noopener">Abrir o Direct</a></p>
+  <p class="marca">Ao postar, marque <b>@ai.sinapse</b>. A gente vê e comemora com você.</p>
   <!-- 04/11 (Diego "ok oferta no site"): etapa 4 do funil, oferta logo depois que ela vê o Reel -->
   <div style="margin-top:26px;padding:18px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)">
     <p style="margin:0 0 12px;color:var(--tx2)"><b style="color:var(--tx)">Gostou do seu?</b> Garanta mais 5 Reels assim, com o seu nome e o seu registro, prontos para você só aprovar e postar. R$ 67, pagamento único, garantia de 7 dias.</p>
@@ -100,10 +111,43 @@ h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;l
   if (t) botao.href = 'https://ig.me/m/ai.sinapse?ref=reel_' + t;
 
   botao.addEventListener('click', function () {
-    botao.classList.add('clicou');
-    botao.textContent = 'Abrindo o Instagram…';
     try { fbq('track', 'Contact', { content_name: 'Ponte do Reel' }); } catch (e) {}
-    setTimeout(function () { botao.classList.remove('clicou'); botao.textContent = '📲 Receber meu Reel no Instagram'; }, 4000);
+  });
+
+  // WhatsApp: o código do Reel vai na mensagem para a Sinapse saber de quem é.
+  var zap = document.getElementById('botaoZap');
+  if (t) zap.href = 'https://wa.me/5511971125781?text=' + encodeURIComponent('Oi! Vi o meu Reel (código ' + t + ').');
+  zap.addEventListener('click', function () { try { fbq('trackCustom', 'CliqueWhatsReel'); } catch (e) {} });
+
+  // Salvar no celular: baixa o vídeo e abre o menu de compartilhar (Salvar vídeo). Se o aparelho não deixar, baixa direto.
+  var videoReal = '', blobPronto = null;
+  function pegarBlob() {
+    if (blobPronto) return blobPronto;
+    blobPronto = fetch(videoReal).then(function (r) { if (!r.ok) throw new Error('http'); return r.blob(); });
+    blobPronto.catch(function () { blobPronto = null; });
+    return blobPronto;
+  }
+  document.getElementById('botaoSalvar').addEventListener('click', function () {
+    var b = this, dica = document.getElementById('dicaSalvar');
+    try { fbq('trackCustom', 'SalvouReel'); } catch (e) {}
+    if (!videoReal) return;
+    b.disabled = true; b.textContent = 'Preparando o seu Reel…';
+    function volta() { b.disabled = false; b.textContent = '⬇️ Salvar meu Reel no celular'; }
+    function baixarDireto(blob) {
+      var a = document.createElement('a');
+      a.href = blob ? URL.createObjectURL(blob) : videoReal;
+      a.download = 'meu-reel.mp4'; a.rel = 'noopener'; a.target = blob ? '_self' : '_blank';
+      document.body.appendChild(a); a.click(); a.remove();
+      dica.innerHTML = 'Se o vídeo não baixar, <b>segure o vídeo</b> acima e toque em <b>Baixar</b>.';
+      volta();
+    }
+    pegarBlob().then(function (blob) {
+      var f = new File([blob], 'meu-reel.mp4', { type: 'video/mp4' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        return navigator.share({ files: [f] }).then(volta, function (e) { if (e && e.name === 'AbortError') volta(); else baixarDireto(blob); });
+      }
+      baixarDireto(blob);
+    }).catch(function () { baixarDireto(null); });
   });
 
   // Computador: mostra QR code desta página para abrir no celular.
@@ -132,6 +176,8 @@ h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;l
           v.setAttribute('playsinline', '');
           caixa.appendChild(v);
           espera.style.display = 'none';
+          videoReal = vpsUrl(d.video).split('#')[0];
+          setTimeout(function () { pegarBlob().catch(function () {}); }, 1500);
           // 29/10 (Diego): o botão do Direct só aparece para quem tem o link pessoal com Reel pronto.
           document.getElementById('blocoIg').hidden = false;
           var play = document.getElementById('play');
