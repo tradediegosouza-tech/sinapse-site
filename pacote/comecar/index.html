@@ -166,6 +166,8 @@ input[type=file]{width:100%;color:var(--soft);font:15px var(--sans)}
 
 <script>
 var WA = '5511971125781';
+// 21/12 (pedido 272): quem comprou Mensal ou Completa vai ao briefing certo; upsell do Mensal ganha aviso.
+(function(){ try { var q = new URLSearchParams(location.search), pl = q.get('plano') || ''; if (pl === 'mensal' || pl === 'completa') { location.replace('/briefing/?origem=' + pl); return; } if (q.get('origem') === 'upsell-mensal-sim') document.getElementById('f').insertAdjacentHTML('beforebegin', '<p class="dica"><b>Seu Mensal também foi confirmado ✅</b><br>1) Aqui, escolha os 5 temas do Pacote. 2) Depois, <a href="/briefing/?origem=mensal" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">preencha o briefing do Mensal →</a></p>'); } catch(x){} })();
 var TEMAS = ['Ansiedade','Apego ansioso','Autoestima','TDAH','Burnout','Luto','Relacionamentos','Autossabotagem','Depressão','Limites','Autocuidado','Terapia: como funciona'];
 var box = document.getElementById('temas'), n = document.getElementById('n');
 TEMAS.forEach(function(t){
