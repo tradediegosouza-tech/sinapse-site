@@ -489,8 +489,8 @@ section[data-etapa="6"] .oferta,section[data-etapa="7"] .oferta,section[data-eta
   fetch(BASE+'sinapse-amostra-agora',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
    .then(function(r){return r.json().then(function(j){j._http=r.status;return j})})
    .then(function(r){
-    try{fbq('track','Lead',{content_name:'Reel grátis na hora',content_category:dados.profissao},{eventID:idEvento});}catch(_){}
-    try{sinapseCapi('Lead',idEvento,{content_name:'Reel grátis na hora'},{email:corpo.email,telefone:corpo.whatsapp,nome:corpo.nome});}catch(_){}
+    if(!(r&&r.motivo==='ja_pediu'))try{fbq('track','Lead',{content_name:'Reel grátis na hora',content_category:dados.profissao},{eventID:idEvento});}catch(_){}
+    if(!(r&&r.motivo==='ja_pediu'))try{sinapseCapi('Lead',idEvento,{content_name:'Reel grátis na hora'},{email:corpo.email,telefone:corpo.whatsapp,nome:corpo.nome});}catch(_){}
     if(r&&r.ok&&r.token){
      token=r.token;
      prepararTela6(primeiroNome,corpo);
@@ -498,7 +498,8 @@ section[data-etapa="6"] .oferta,section[data-etapa="7"] .oferta,section[data-eta
      ir(6);inicio=Date.now();acompanhar();
     }else if(r&&r.motivo==='ja_pediu'){
      $('prontoTitulo').textContent='Você já pediu o seu Reel grátis.';
-     if(r.video){mostrarVideo(r.video);ir(7);}else{ir(8);}
+     if(r.video){document.querySelector('[data-etapa="7"] .eyebrow').textContent='A amostra grátis é 1 por pessoa';document.querySelector('[data-etapa="7"] .pnomeh').textContent='Este é o Reel do seu primeiro pedido.';mostrarVideo(r.video);ir(7);}else{document.querySelector('[data-etapa="8"] .eyebrow').textContent='A amostra grátis é 1 por pessoa';$('revTitulo').textContent='Você já pediu o seu Reel grátis.';document.querySelector('[data-etapa="8"] .sub').textContent='Por isso, este novo pedido não entrou na fila. Se o seu Reel ainda não chegou, mande um “oi” para @ai.sinapse no Direct e a gente confere.';$('queroRev').textContent='Mandar “oi” no Direct';ir(8);}
+     $('passoN').textContent='Já pedido';
     }else{
      // limite do dia ou outro motivo: o pedido fica guardado e o Reel chega depois
      ir(8);
