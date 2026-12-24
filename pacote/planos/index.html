@@ -208,11 +208,12 @@ footer a{color:var(--muted)}
     <li><b style="color:var(--ink)">Seu avatar:</b> o seu rosto falando em até 8 Reels por mês</li>
     <li>Plano de temas da semana pelo que o seu público pergunta</li>
     <li>Tudo o que vem no Mensal</li>
-    <li>Comece com um sinal de R$ 97 e receba os 7 primeiros Reels antes da mensalidade</li>
+    <li>Primeiro, uma consultoria gratuita pelo WhatsApp para ver se faz sentido para você</li>
+    <li>Fez sentido? Comece com um sinal de R$ 97 e receba os 7 primeiros Reels antes da mensalidade</li>
     <li>Gostou? O sinal é descontado do 1º mês. Não gostou? Fica com os 7 e não paga mais nada</li>
     <li>Mês a mês, sem fidelidade</li>
    </ul>
-   <a class="btn out" data-plano="completa" href="#" data-cta="completa">Receber os 7 primeiros</a>
+   <a class="btn out" data-plano="completa" href="#" data-cta="completa">Agendar minha consultoria gratuita</a>
    <p class="nota">Sua voz só é usada com a sua autorização</p>
   </div>
  </div>
@@ -244,7 +245,7 @@ footer a{color:var(--muted)}
 var PLANOS = {
   pacote:   {url:'https://pay.cakto.com.br/nfuxgwo_1238991', nome:'Pacote 5 Reels', valor:67},
   mensal:   {url:'https://pay.cakto.com.br/38bynzk_1462558', nome:'Mensal 20 Reels', valor:197},
-  completa: {url:'https://pay.cakto.com.br/z5rk5fo_1462568', nome:'Sinal Sinapse Completa', valor:97}
+  completa: {url:'', nome:'Sinapse Completa', valor:0, evento:'AgendarConsultoria', msg:'Oi, Diego! Quero agendar a consultoria gratuita sobre a Sinapse Completa.'}
 };
 var WA = '5511971125781';
 (function(){
@@ -262,10 +263,10 @@ var WA = '5511971125781';
       if (q.get('fbclid')) u.searchParams.set('fbclid', q.get('fbclid'));
       destino = u.toString();
     } else {
-      destino = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Oi! Quero o plano ' + p.nome + '. Origem: ' + origem);
+      destino = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(p.msg || ('Oi! Quero o plano ' + p.nome + '. Origem: ' + origem));
     }
     btn.href = destino;
-    btn.addEventListener('click', function(){ try { fbq('trackCustom', 'CliqueComprar', {content_name:p.nome, value:p.valor, currency:'BRL', origem:origem}); } catch(e){} });
+    btn.addEventListener('click', function(){ try { fbq('trackCustom', p.evento || 'CliqueComprar', {content_name:p.nome, value:p.valor, currency:'BRL', origem:origem}); } catch(e){} });
   });
 })();
 </script>
