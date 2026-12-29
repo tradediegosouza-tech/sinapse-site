@@ -162,7 +162,8 @@ h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;l
 
   // 11/11: vídeos moram na VPS (GitHub tem limite de 1 GB); se faltar lá, volta para o link original.
   function vpsUrl(u){return String(u||'').replace(/^(https?:\/\/(www\.)?aisinapse\.com\.br)?\/(amostras|pacote|piloto)\//,'https://n8n.produtodesaude.com.br/v/$3/');}
-  document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='VIDEO'&&t.getAttribute('data-orig')&&t.src!==t.getAttribute('data-orig')){t.src=t.getAttribute('data-orig');}},true);
+  // 29/12: se o vídeo faltar no servidor, tenta o endereço original e depois o site; o botão Salvar usa o mesmo endereço que abriu.
+  function enderecos(u) { var s = String(u || '').split('#')[0], a = [vpsUrl(s), s], m = s.match(/\/amostras\/([^\/]+\.mp4)$/); if (m) a.push('https://aisinapse.com.br/amostras/' + m[1]); return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
   var tentativas = 0;
   function buscar() {
     tentativas++;
@@ -172,11 +173,18 @@ h1{margin:0 0 8px;font-family:'Sora',sans-serif;font-weight:600;font-size:28px;l
         if (d && d.ok && d.video) {
           var v = document.createElement('video');
           // Capa: o próprio Reel parado em 1s (gancho escrito na tela) + play grande.
-          v.setAttribute('data-orig', d.video + (d.video.indexOf('#') < 0 ? '#t=1' : '')); v.src = vpsUrl(d.video) + (d.video.indexOf('#') < 0 ? '#t=1' : ''); v.playsInline = true; v.preload = 'auto'; v.muted = false;
+          var lista = enderecos(d.video), n = 0, capa = d.video.indexOf('#') < 0 ? '#t=1' : '#' + d.video.split('#')[1];
+          var usar = function () { videoReal = lista[n]; blobPronto = null; v.src = lista[n] + capa; };
+          v.addEventListener('error', function () {
+            n++;
+            if (n < lista.length) return usar();
+            v.remove(); document.getElementById('play').hidden = true;
+            msg('Seu Reel está passando por um ajuste. Toque em <b>Falar com a Sinapse no WhatsApp</b> aqui embaixo que a gente te manda.');
+          });
+          usar(); v.playsInline = true; v.preload = 'auto'; v.muted = false;
           v.setAttribute('playsinline', '');
           caixa.appendChild(v);
           espera.style.display = 'none';
-          videoReal = vpsUrl(d.video).split('#')[0];
           setTimeout(function () { pegarBlob().catch(function () {}); }, 1500);
           // 29/10 (Diego): o botão do Direct só aparece para quem tem o link pessoal com Reel pronto.
           document.getElementById('blocoIg').hidden = false;
